@@ -17,7 +17,7 @@ if the query is altered.
 }
 }
 \source{
-\url{https://raw.githubusercontent.com/qudt/qudt-public-repo/master/vocab/unit/VOCAB_QUDT-UNITS-ALL-v2.1.ttl}
+\url{https://raw.githubusercontent.com/qudt/qudt-public-repo/main/src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl}
 }
 \usage{
 qudt_table_en_us

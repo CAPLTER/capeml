@@ -118,3 +118,28 @@ testthat::test_that("numeric YAML bounds use fixed notation without losing preci
   testthat::expect_equal(getOption("scipen"), -9)
   testthat::expect_identical(getOption("OutDec"), ",")
 })
+testthat::test_that("numeric YAML bounds do not expose floating-point noise", {
+  noise_example <- data.frame(
+    decimal = c(0.05, 26.17),
+    ratio = c(0.24, 66.9),
+    full_precision = c(0.1 + 0.2, 1 / 3)
+  )
+
+  assign("noise_example", noise_example, envir = globalenv())
+  withr::defer(rm("noise_example", envir = globalenv()))
+  output_dir <- withr::local_tempdir()
+  withr::local_dir(output_dir)
+
+  capeml::write_attributes(noise_example)
+
+  yaml_text <- readLines("noise_example_attrs.yaml")
+  testthat::expect_true(any(grepl("minimum: 0.05$", yaml_text)))
+  testthat::expect_true(any(grepl("maximum: 26.17$", yaml_text)))
+  testthat::expect_true(any(grepl("maximum: 66.9$", yaml_text)))
+
+  attrs <- yaml::yaml.load(yaml::read_yaml("noise_example_attrs.yaml"))
+  purrr::iwalk(noise_example, function(variable, attribute_name) {
+    testthat::expect_identical(attrs[[attribute_name]]$minimum, min(variable))
+    testthat::expect_identical(attrs[[attribute_name]]$maximum, max(variable))
+  })
+})

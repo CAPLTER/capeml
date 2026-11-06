@@ -133,6 +133,36 @@ write_attributes <- function(
 }
 
 
+#' @title Format a numeric value in fixed notation with minimal digits
+#'
+#' @description \code{format_numeric_bound} renders a single numeric value in
+#' fixed-decimal notation using the fewest significant digits (15, else 17)
+#' that read back as the identical double. 15 digits avoids exposing binary
+#' floating-point error (e.g., 26.17 rather than 26.170000000000002) while the
+#' 17-digit fallback preserves values that require full precision.
+#'
+#' @noRd
+#'
+format_numeric_bound <- function(value) {
+
+  for (digits in c(15L, 17L)) {
+
+    text <- format(
+      value, scientific = FALSE, digits = digits, trim = TRUE,
+      decimal.mark = "."
+    )
+
+    if (!is.finite(value) || identical(as.numeric(text), as.numeric(value))) {
+      return(text)
+    }
+
+  }
+
+  return(text)
+
+}
+
+
 #' @title Write a list of attribute metadata to a yaml template
 #'
 #' @description \code{write_attribute_yaml} writes attribute metadata to file
@@ -145,10 +175,7 @@ write_attribute_yaml <- function(attribute_list, file_name) {
   attribute_yaml <- yaml::as.yaml(
     attribute_list,
     handlers = list(numeric = function(value) {
-      text <- format(
-        value, scientific = FALSE, digits = 17, trim = TRUE,
-        decimal.mark = "."
-      )
+      text <- vapply(value, format_numeric_bound, character(1))
       text <- ifelse(grepl(".", text, fixed = TRUE), text, paste0(text, ".0"))
       structure(text, class = "verbatim")
     })

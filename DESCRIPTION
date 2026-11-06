@@ -1,6 +1,6 @@
 Package: capeml
 Title: CAP LTER package for generating EML
-Version: 2.11.0
+Version: 2.11.1
 Authors@R: person("S", "Earl", email = "stevan.earl@asu.edu",
   role = c("aut", "cre"))
 Description: This package is intented to facilitate the creation of EML
@@ -8,7 +8,7 @@ Description: This package is intented to facilitate the creation of EML
   Initiative (EDI) data repository. Functions and a workflow are included that
   allow for the creation of metadata at the data set level, and individual data
   entities (other entities, data tables).
-Depends: R (>= 3.4.0)
+Depends: R (>= 3.5)
 License: CC0
 Encoding: UTF-8
 LazyData: true

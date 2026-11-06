@@ -32,5 +32,5 @@
 #'  \item{name}{unit identifier}
 #' }
 #'
-#' @source \url{https://raw.githubusercontent.com/qudt/qudt-public-repo/master/vocab/unit/VOCAB_QUDT-UNITS-ALL-v2.1.ttl}
+#' @source \url{https://raw.githubusercontent.com/qudt/qudt-public-repo/main/src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl}
 "qudt_table_en_uk"

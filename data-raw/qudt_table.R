@@ -1,6 +1,6 @@
 ## code to prepare `qudt_table` dataset goes here
 
-turtle_url  <- "https://raw.githubusercontent.com/qudt/qudt-public-repo/master/vocab/unit/VOCAB_QUDT-UNITS-ALL-v2.1.ttl"
+turtle_url  <- "https://raw.githubusercontent.com/qudt/qudt-public-repo/main/src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl"
 turtle_file <- tempfile()
 
 try(
@@ -44,7 +44,7 @@ WHERE {
   OPTIONAL { ?unit qudt:hasDimensionVector ?hasDimensionVector . }
   OPTIONAL { ?unit qudt:conversionMultiplier ?conversionMultiplier . }
 
-	FILTER ((lang(?label) = "en-us") || (lang(?label) = "en"))
+	FILTER (lcase(lang(?label)) IN ("en-us", "en"))
 	# FILTER (datatype(?description) != qudt:LatexString)
 
 } ORDER BY ?unit
@@ -56,6 +56,10 @@ qudt_table <- rdflib::rdf_query(
 )
 
 qudt_table <- qudt_table |>
-  dplyr::mutate(name = stringr::str_extract(unit, "[\\w.-]+$"))
+  dplyr::mutate(
+    name = stringr::str_extract(unit, "[\\w.-]+$"),
+    # current QUDT releases tag labels as en-US rather than en-us
+    lang = tolower(lang)
+  )
 
 usethis::use_data(qudt_table, overwrite = TRUE)
