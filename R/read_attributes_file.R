@@ -13,6 +13,8 @@
 #' @note Recent versions of the capeml package generate attribute (and factor)
 #' metadata files in yaml format; the \code{read_attributes_file} function will
 #' look also for attributes files in csv format to accommodate older projects.
+#' CSV templates are legacy, read-only input: capeml writes templates only in
+#' yaml.
 #'
 #' @note The \code{read_attributes_file} function is intended primarily as a
 #' helper to other functions in the capeml ecosystem (notably

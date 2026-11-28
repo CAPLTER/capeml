@@ -58,6 +58,8 @@ similar functionality for raster data.
 Recent versions of the capeml package generate attribute and factor
 metadata files in yaml format; the \code{read_attributes} function will look
 also for attributes files in csv format to accommodate older projects.
+CSV templates are legacy, read-only input: capeml writes templates only in
+yaml.
 
 The \code{read_attributes} function is intended primarily as a helper
 to other functions in the capeml ecosystem so is not meant to be called

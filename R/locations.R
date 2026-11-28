@@ -178,7 +178,9 @@ find_data_file <- function(
 #'
 #' @details Within a directory, a yaml template takes precedence over a csv
 #' template. An error is raised if a template for the entity is found in more
-#' than one directory so that a stale copy is never used silently.
+#' than one directory so that a stale copy is never used silently. CSV
+#' templates are legacy, read-only input; capeml writes templates only in
+#' yaml.
 #'
 #' @param name
 #'  (character) The quoted name of the data entity.
