@@ -4,132 +4,192 @@ author: "information manager"
 date: Sys.Date()
 ---
 
-```{r}
-#| eval: TRUE
-#| label: metadata
+<!--
+capeml workflow template.
 
-readxl::read_excel(
-  path  = "*.xlsx",
-  sheet = "attributes"
-) |>
-  readr::write_csv("attributes.csv")
+Rendering this document builds the EML locally. The calls that contact EDI
+(evaluate, create/update package) are in the post-build chunk at the end and
+do not run on render. Rendering is fully offline only when `version:` is set
+in config.yaml; otherwise capeml queries EDI for the next version.
 
-readxl::read_excel(
-  path  = "*.xlsx",
-  sheet = "attribute_codes"
-) |>
-  readr::write_csv("attribute_codes.csv")
-
-readxl::read_excel(
-  path  = "*.xlsx",
-  sheet = "dataset"
-) |>
-  readr::write_csv("dataset.csv")
-
-readxl::read_excel(
-  path  = "*.xlsx",
-  sheet = "data_entities"
-) |>
-  readr::write_csv("data_entities.csv")
-```
+Chunks marked `eval: FALSE` are run once, interactively (e.g., to generate
+templates); they do not run on render so they never overwrite curated files.
 
 EDI API requests require an API key. Store the key as `EDI_API_KEY` in
 `~/.Renviron`, restart R, and keep the key out of this workflow and version
 control.
+-->
+
+## From the investigator metadata template (delete this section if none)
 
 ```{r}
 #| eval: TRUE
+#| label: metadata-template
+
+# edit to the investigator's metadata template for this project
+template_file <- "metadata_template_<project>.xlsx"
+this_path     <- template_file  # relative to the package directory
+```
+
+```{r}
+#| eval: FALSE
 #| label: personnel
 
-personnel <- readxl::read_excel(
-  path  = "*.xlsx",
-  sheet = "personnel"
-) |>
-  dplyr::mutate(
-    data_source  = "~/Dropbox/floating/cap_authors.csv",
-    project_role = dplyr::case_when(
-      role == "associatedParty" ~ "some_project_role",
-      TRUE ~ NA_character_
-    )
-  ) |>
-  dplyr::select(
-    last_name,
-    first_name,
-    role_type = role,
-    project_role,
-    email,
-    orcid = ORCiD,
-    data_source
-  )
+# run once to draft people.yaml from the template, then edit as needed; not
+# run on render so that a curated people.yaml is not overwritten. One entry
+# per person per role; people found in the personnel directory (people_source
+# in config.yaml) get only names, role, and data_source: config.
 
-# Convert to a list of lists
-personnel_list <- purrr::transpose(personnel)
-
-# write to people.yaml (edit as needed)
-yaml::write_yaml(
-  x    = personnel_list,
-  file = "people.yaml"
-)
+capeml::write_template_people(this_path)
 ```
 
-
 ```{r}
-#| eval: TRUE
+#| eval: FALSE
 #| label: keywords
 
-(
-  readxl::read_excel(
-    path  = "*.xlsx",
-    sheet = "keywords"
-  ) |>
-    readr::write_csv("/tmp/keywords.csv")
-)
+# run once to draft keywords.yaml from the template (adds the CAPLTER Keyword
+# Set List keywords; refuses if a keywords file already exists), then edit
+# keywords.yaml as needed
+
+capeml::write_template_keywords(this_path)
 ```
 
+```{r}
+#| eval: FALSE
+#| label: coverage-from-template
+
+# optional: values from the template's dataset sheet to use in the coverage
+# chunk below; check the bounding box against the data coordinates
+
+dataset_sheet <- readxl::read_excel(
+  path      = this_path,
+  sheet     = "dataset",
+  col_types = "text"
+)
+
+sheet_value <- function(field) {
+  dataset_sheet$metadata[grepl(field, dataset_sheet$metadata_field, ignore.case = TRUE)][1]
+}
+
+# dates are often stored as Excel serial numbers
+sheet_date <- function(field) {
+  value <- sheet_value(field)
+  if (grepl("^[0-9]+(\\.0+)?$", value)) {
+    format(as.Date(as.numeric(value), origin = "1899-12-30"), "%Y-%m-%d")
+  } else {
+    value
+  }
+}
+
+sheet_date("^begin date")
+sheet_date("^end date")
+sapply(c(west = "^west$", east = "^east$", north = "^north$", south = "^south$"), sheet_value)
+```
+
+## Data entities
+
+<!--
+One section per data entity: read the raw file, clean, and keep the cleaned
+object in the session; list each entity in data_objects.yaml (type: table,
+dfname: <object name>). Do not use _DT, _OE, _SV, or _SR in object names
+when entities are listed in data_objects.yaml.
+-->
 
 ```{r}
 #| eval: TRUE
-#| label: coverages
+#| label: entity-name
 
-dataset <- readxl::read_excel(
-  path  = "*.xlsx",
-  sheet = "dataset"
-)
+entity_name <- readr::read_csv("raw_data_file.csv") |>
+  dplyr::mutate(
+    # cleaning
+  )
+```
 
-coverage <- EML::set_coverage(
-  begin                 = "",
-  end                   = "",
-  geographicDescription = capeml::read_package_configuration()[["geographic_description"]],
-  west                  = dataset[dataset$metadata_field == "west",  ]$metadata,
-  east                  = dataset[dataset$metadata_field == "east",  ]$metadata,
-  north                 = dataset[dataset$metadata_field == "north", ]$metadata,
-  south                 = dataset[dataset$metadata_field == "south", ]$metadata
+```{r}
+#| eval: FALSE
+#| label: entity-name-templates
+
+# run once to generate metadata templates (both stop if the file exists)
+capeml::write_attributes(entity_name, overwrite = FALSE)
+capeml::write_factors(entity_name, overwrite = FALSE)
+```
+
+## Coverage
+
+```{r}
+#| eval: FALSE
+#| label: taxa-map
+
+# run once if the data include taxa: resolve names (one name type per call),
+# review taxa_resolutions.csv, and keep taxa_map.csv
+capemlTaxa::write_taxa_map(
+  taxa_df  = entity_name,
+  taxa_col = species,
+  match_by = "scientific",
+  path     = "."
 )
 ```
 
+```{r}
+#| eval: TRUE
+#| label: coverage
+
+# fill in from the cleaned data (e.g., min(entity_name$date),
+# range(entity_name$longitude)) or from the template (chunk above)
+coverage <- EML::set_coverage(
+  begin                 = "YYYY-MM-DD",
+  end                   = "YYYY-MM-DD",
+  geographicDescription = capeml::read_package_configuration()[["geographic_description"]],
+  west                  = NA,
+  east                  = NA,
+  north                 = NA,
+  south                 = NA
+)
+
+if (file.exists("taxa_map.csv")) {
+  coverage$taxonomicCoverage <- capeml::create_taxonomicCoverage()
+}
+```
+
+## Build
 
 ```{r}
 #| eval: TRUE
 #| label: build
 
-# package version: determined from the EDI repository unless `version` is set
-# in config.yaml (e.g., `version: 3`), which avoids EDI API calls (e.g., SOL)
+# the version is read from config.yaml (`version: <n>`); without it, capeml
+# queries the EDI repository for the next version
+package_version <- capeml::read_package_configuration()[["version"]]
 
-devtools::load_all("~/localRepos/capeml")
+if (is.null(package_version)) {
+  message("config.yaml has no version: the EDI repository will be queried for the next version")
+} else {
+  message("building version ", package_version, " (EDI repository not queried)")
+}
 
 dataset <- capeml::create_dataset()
 eml     <- capeml::create_eml()
 
 EML::eml_validate(eml)
 capeml::write_cap_eml()
+```
+
+## Post-build (manual)
+
+```{r}
+#| eval: FALSE
+#| label: post-build
+
+# run manually after reviewing the XML and uploading the data files to the
+# location in config.yaml baseURL
 
 capeml::get_package_evaluation(full_report = FALSE)
 
 # report <- capeml::get_package_evaluation(full_report = TRUE)
 # xml2::write_xml(report, "/tmp/report.xml")
 
-capeml::create_package(environment = "production")
+# capeml::create_package(environment = "staging")
+# capeml::create_package(environment = "production")
 
 EDIutils::logout()
 ```
-
