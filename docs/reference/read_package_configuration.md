@@ -16,6 +16,8 @@ read_package_configuration()
 
 A list of configuration details. The `version` element is an integer
 when `version` is set in config.yaml and `NULL` otherwise.
+`people_source` (the personnel directory CSV used by people.yaml entries
+with `data_source: config`) is `NULL` when not set.
 
 ## Details
 

@@ -75,5 +75,6 @@ complex multi-team or long-lived work, consider suggesting plan mode instead.
 If `AI_WORKLOG.md` exists, add a concise entry in its existing format after
 material AI-assisted work — never raw prompts, transcripts, tool output,
 credentials, or sensitive data. If it does not exist, do not create one
-unprompted. Use a root `CHANGELOG.md`, when present, for user-facing release
-history.
+unprompted. User-facing release history goes in `NEWS.md` (one section per
+version; pkgdown renders it as the site's Changelog). `.github/CHANGELOG.md`
+records changes to these AI instructions only.

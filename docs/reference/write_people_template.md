@@ -25,3 +25,9 @@ write_people_template(path = ".", overwrite = FALSE)
 A people.yaml file in the prescribed directory for adding personnel
 metadata; initially populated with inputs for a single \<creator\>,
 \<metadataProvider\>, and \<associatedParty\>
+
+## See also
+
+[`write_template_people`](write_template_people.md) drafts people.yaml
+from an investigator metadata template (xlsx) instead of an empty
+skeleton.

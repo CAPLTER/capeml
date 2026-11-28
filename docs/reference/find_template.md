@@ -55,4 +55,6 @@ The path to the template, or NULL if a template is not found and
 
 Within a directory, a yaml template takes precedence over a csv
 template. An error is raised if a template for the entity is found in
-more than one directory so that a stale copy is never used silently.
+more than one directory so that a stale copy is never used silently. CSV
+templates are legacy, read-only input; capeml writes templates only in
+yaml.

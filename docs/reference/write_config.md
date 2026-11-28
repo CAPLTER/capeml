@@ -10,6 +10,7 @@ write_config(
   scope = "knb-lter-cap",
   identifier,
   version = NULL,
+  people_source = NULL,
   path = ".",
   overwrite = FALSE
 )
@@ -30,6 +31,12 @@ write_config(
 
   (integer) Optional data package version to hard-code in config.yaml.
   Defaults to `NULL` (version determined from the EDI repository).
+
+- people_source:
+
+  (character) Full path to the personnel directory CSV written to
+  config.yaml as `people_source`. Defaults to `NULL` (the key is not
+  written; add it before using `data_source: config` in people.yaml).
 
 - path:
 
@@ -58,6 +65,11 @@ directories that are searched (recursively, if needed) for data files;
 and `metadata_path`, a directory to which attribute and factor templates
 are written and from which they are read. The working directory is used
 if these keys are not provided.
+
+`people_source` records the location of the personnel directory (a CSV
+with columns last_name, first_name, middle_name, organization, email,
+orcid). Entries in people.yaml that set `data_source: config` are
+resolved against this file (see [`get_people`](get_people.md)).
 
 ## Note
 

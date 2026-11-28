@@ -1,12 +1,12 @@
 # write a keywords template file
 
-`write_keywords` creates a template as a csv file for supplying dataset
-keywords. The template csv file is pre-populated with CAP LTER-specific
-keywords attached to every data set, and inludes the relevant thesaurii
-(LTER controlled vocabular, LTER core areas, Creator Defined Keyword
-Set, CAPLTER Keyword Set List). The keywords.csv file has the
-appropriate structure to be read into the create_keywordSet function to
-include in EML metadata for a dataset.
+`write_keywords` writes a keywords.yaml template for supplying dataset
+keywords. The template includes the CAPLTER Keyword Set List keywords
+that belong in every CAP LTER data package, an example LTER controlled
+vocabulary keyword, and empty LTER core areas, CAP LTER IRT, and Creator
+Defined Keyword Set entries to fill. keywords.yaml is read by
+[`create_keywordSet`](create_keywordSet.md) (via
+[`create_dataset`](create_dataset.md)).
 
 ## Usage
 
@@ -23,11 +23,17 @@ write_keywords(path = ".", overwrite = FALSE)
 
 - overwrite:
 
-  (logical) Indicates to overwrite an existing file if one exists.
+  (logical) Indicates to overwrite an existing keywords.yaml.
 
 ## Value
 
-output is a partially populated csv file titled keywords.csv
+(invisible) Path to the keywords.yaml file written.
+
+## Details
+
+Keywords are written in YAML only. The function refuses to write if
+keywords.yaml exists (unless `overwrite = TRUE`) or if a legacy
+keywords.csv exists (see [`convert_keywords`](convert_keywords.md)).
 
 ## Examples
 

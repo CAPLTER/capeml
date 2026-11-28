@@ -13,7 +13,7 @@ which are incorporated into the EML metadata for that entity."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">capeml</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,6 +26,7 @@ which are incorporated into the EML metadata for that entity."></head><body>
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/eml_pipeline.html">capeml EML pipelines</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item dropdown">
@@ -104,7 +105,9 @@ which are incorporated into the EML metadata for that entity.</p>
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
     <p>Recent versions of the capeml package generate attribute (and factor)
 metadata files in yaml format; the <code>read_attributes_file</code> function will
-look also for attributes files in csv format to accommodate older projects.</p>
+look also for attributes files in csv format to accommodate older projects.
+CSV templates are legacy, read-only input: capeml writes templates only in
+yaml.</p>
 <p>The <code>read_attributes_file</code> function is intended primarily as a
 helper to other functions in the capeml ecosystem (notably
 <code>read_attributes</code> and <code>read_raster_attributes</code>) so is not meant to

@@ -30,3 +30,4 @@ The geometry column is identified via the \code{sf_column} attribute
 of the object, which is set by the sf package when the object is created.
 Only that column is removed; all other columns are preserved.
 }
+\keyword{internal}

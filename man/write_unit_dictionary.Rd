@@ -11,3 +11,4 @@ write_unit_dictionary()
  A convenience function to easily generate the EML standard unit dictionary
  as a data frame.
 }
+\keyword{internal}

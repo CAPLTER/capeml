@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">capeml</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,6 +37,7 @@
 <li><a class="dropdown-item" href="articles/eml_pipeline.html">capeml EML pipelines</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -68,6 +69,7 @@
 <p>This package contains tools to aid the generation of EML metadata with intent to publish a dataset (data + metadata) in the Environmental Data Initiative (EDI) data repository. Functions and a template work flow are included that allow for the creation of metadata at the dataset level, and individual data entities (e.g., other entities, data tables).</p>
 <p>Helper functions for the creation of dataset metadata for dataTable and otherEntity objects using the <a href="https://docs.ropensci.org/EML/" class="external-link">EML</a> package are supported. The package can be extended with companion packages for spatial data: <a href="https://github.com/CAPLTER/capemlVector" class="external-link">capemlVector</a> for <code>spatialVector</code> (KML, GeoJSON, shapefile) metadata, and <a href="https://github.com/CAPLTER/capemlGIS" class="external-link">capemlGIS</a> for <code>spatialRaster</code> metadata.</p>
 <p>A template work flow is available as part of this package. The template is automatically generated if a new project is created with <code>write_directory</code>, which also generates a <code>config.yaml</code> file and new directory, or with the <code>write_template</code> function.</p>
+<p>Changes between versions are summarized in <a href="NEWS.html">NEWS.md</a>.</p>
 </div>
 <div class="section level3">
 <h3 id="installation">installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -75,6 +77,60 @@
 <p>Install from GitHub with <a href="https://pak.r-lib.org/" class="external-link">pak</a>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"CAPLTER/capeml"</span><span class="op">)</span></span></code></pre></div>
+<p>Drafting metadata from an investigator’s metadata template (xlsx) additionally requires the <a href="https://readxl.tidyverse.org/" class="external-link">readxl</a> package.</p>
+</div>
+<div class="section level3">
+<h3 id="ai-assisted-workflow-optional-capemlai">AI-assisted workflow (optional): capemlAI<a class="anchor" aria-label="anchor" href="#ai-assisted-workflow-optional-capemlai"></a>
+</h3>
+<p>capeml is complete on its own; nothing in it requires AI tools. <a href="https://github.com/CAPLTER/capemlAI" class="external-link">capemlAI</a> is an optional companion: a set of narrow agent skills for Claude Code or Codex that help the information manager (IM) with the parts of a capeml workflow that are tedious or easy to get wrong:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>skill</th>
+<th>helps with</th>
+<th>capeml input</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>capeml-qc</code></td>
+<td>profiling raw data; comparing raw with cleaned CSVs</td>
+<td>your cleaning code</td>
+</tr>
+<tr>
+<td><code>capeml-attributes</code></td>
+<td>filling attribute definitions, units, and codes from the investigator’s template</td>
+<td>
+<code>*_attrs.yaml</code>, <code>*_factors.yaml</code>
+</td>
+</tr>
+<tr>
+<td><code>capeml-data-objects</code></td>
+<td>drafting and checking entity entries</td>
+<td><code>data_objects.yaml</code></td>
+</tr>
+<tr>
+<td><code>capeml-people</code></td>
+<td>drafting people and checking them against the personnel directory</td>
+<td><code>people.yaml</code></td>
+</tr>
+<tr>
+<td><code>capeml-keywords</code></td>
+<td>LTER controlled vocabulary, core areas, CAP IRTs</td>
+<td><code>keywords.yaml</code></td>
+</tr>
+<tr>
+<td><code>capeml-coverage</code></td>
+<td>temporal, geographic, and taxonomic coverage from the data</td>
+<td>coverage chunk, <code>taxa_map.csv</code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>The skills run only when called by name, base every finding on code output saved in a <code>review/</code> directory, write drafts there for the IM to accept, and never edit submitted files, render the workflow, build EML, or contact EDI. The IM remains responsible for everything published. See the capemlAI README for installation and use.</p>
 </div>
 <div class="section level3">
 <h3 id="options">options<a class="anchor" aria-label="anchor" href="#options"></a>
@@ -96,7 +152,7 @@
 <div class="section level4">
 <h4 id="new-projects">new projects<a class="anchor" aria-label="anchor" href="#new-projects"></a>
 </h4>
-<p>For new projects, <code>write_directory</code> will create a project directory at the current (default) or specified path. The package scope and number (e.g., “edi”, 521) are passed as arguments, with the package name (i.e., scope + identifier) becoming the directory name. Within the newly created directory, a template work flow as a Quarto (qmd) file with the package scope and number as the file name is generated. Additional files include a <code>config.yaml</code> for providing project-level metadata, a <code>people.yaml</code> for providing project personnel details (see below), and a <code>keywords.csv</code> file for providing project keywords. In <code>config.yaml</code>, the provided scope and package identifier are generated as parameters. Note that each of these template files can be generated outside of <code>write_directory</code> with package functions (see below).</p>
+<p>For new projects, <code>write_directory</code> will create a project directory at the current (default) or specified path. The package scope and number (e.g., “edi”, 521) are passed as arguments, with the package name (i.e., scope + identifier) becoming the directory name. Within the newly created directory, a template work flow as a Quarto (qmd) file with the package scope and number as the file name is generated. Additional files include a <code>config.yaml</code> for providing project-level metadata, a <code>people.yaml</code> for providing project personnel details (see below), and a <code>keywords.yaml</code> file for providing project keywords. In <code>config.yaml</code>, the provided scope and package identifier are generated as parameters. Note that each of these template files can be generated outside of <code>write_directory</code> with package functions (see below).</p>
 <p>Creating a new project from the command line (<em>sensu</em> below) then opening it with R is a convenient approach.</p>
 <p><em>create project from command line</em></p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>R <span class="sc">--</span>vanilla <span class="sc">-</span>e <span class="st">'capeml::write_directory(scope = "knb-lter-cap", identifier = 716)'</span></span></code></pre></div>
@@ -113,8 +169,54 @@
 <li>
 <code>write_people_template</code> generates a template yaml file for providing metadata regarding project personnel.</li>
 <li>
-<code>write_keywords</code> generates a template csv file for providing metadata regarding project keywords.</li>
+<code>write_keywords</code> generates a template yaml file (<code>keywords.yaml</code>) for providing metadata regarding project keywords.</li>
 </ul>
+<p>When the investigator supplied a metadata template (xlsx), <code>write_template_people</code> and <code>write_template_keywords</code> draft <code>people.yaml</code> and <code>keywords.yaml</code> from its personnel and keywords sheets (see the template work flow). Neither overwrites an existing file.</p>
+</div>
+<div class="section level4">
+<h4 id="configyaml">config.yaml<a class="anchor" aria-label="anchor" href="#configyaml"></a>
+</h4>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>key</th>
+<th>purpose</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+<code>scope</code>, <code>identifier</code>
+</td>
+<td>package name (e.g., knb-lter-cap.716); required</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>optional; hard-codes the package version (see below)</td>
+</tr>
+<tr>
+<td>
+<code>title</code>, <code>maintenance</code>, <code>geographic_description</code>
+</td>
+<td>dataset title, maintenance status, and default geographic description</td>
+</tr>
+<tr>
+<td><code>metadata_path</code></td>
+<td>optional; directory for attribute and factor templates (default: working directory)</td>
+</tr>
+<tr>
+<td><code>data_path</code></td>
+<td>optional; one or more directories searched for data files</td>
+</tr>
+<tr>
+<td><code>people_source</code></td>
+<td>optional; path to the personnel directory CSV used by <code>data_source: config</code> in <code>people.yaml</code>
+</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="section level3">
@@ -152,7 +254,16 @@
 <div class="section level4">
 <h4 id="keywords">keywords<a class="anchor" aria-label="anchor" href="#keywords"></a>
 </h4>
-<p><code>write_keywords</code> creates a template as a csv file for supplying dataset keywords. The <code>create_dataset</code> function will look for a <code>keywords.csv</code> file in the working directory or at the path provided if specified.</p>
+<p>Keywords are provided in <code>keywords.yaml</code>: a list of thesauri, each with its keywords and an optional keyword type (e.g., theme, place). <code>write_keywords</code> creates a template that includes the CAP LTER boilerplate keywords (CAPLTER Keyword Set List); <code>write_template_keywords</code> drafts the file from the keywords sheet of an investigator’s metadata template.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">thesaurus</span><span class="kw">:</span><span class="at"> LTER controlled vocabulary</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="at">  </span><span class="fu">keywords</span><span class="kw">:</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">keyword</span><span class="kw">:</span><span class="at"> urban</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> theme</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">thesaurus</span><span class="kw">:</span><span class="at"> CAPLTER Keyword Set List</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="at">  </span><span class="fu">keywords</span><span class="kw">:</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">keyword</span><span class="kw">:</span><span class="at"> cap lter</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="at">    </span><span class="fu">type</span><span class="kw">:</span><span class="at"> theme</span></span></code></pre></div>
+<p><code>create_dataset</code> reads <code>keywords.yaml</code> (or <code>keywords.yml</code>). Packages from earlier versions may still use <code>keywords.csv</code>, which is read as before; <code><a href="reference/convert_keywords.html">convert_keywords()</a></code> migrates a CSV to <code>keywords.yaml</code> (and renames the CSV to <code>keywords.csv.bak</code>). Having both a CSV and a YAML keywords file is an error, and <code>create_dataset</code> warns if the CAP LTER boilerplate keywords are missing.</p>
 </div>
 <div class="section level4">
 <h4 id="methods">methods<a class="anchor" aria-label="anchor" href="#methods"></a>
@@ -160,7 +271,7 @@
 <p>The <code>create_dataset</code> function will look for a <code>methods.md</code> file in the working directory or at the path provided if specified (<code>methods.md</code> must be a markdown file).</p>
 <p>Alternatively, the work flow below is an approach of developing methods if provenance data are required or there are multiple methods files.</p>
 <p>EDI API requests require an API key. Store the key as <code>EDI_API_KEY</code> in <code>~/.Renviron</code>, restart R, and keep the key out of scripts and version control.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/edi_login.html">edi_login</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># methods from file tagged as markdown</span></span>
@@ -228,9 +339,9 @@
 <p>Taxonomic metadata assembly (<code>create_taxonomicCoverage</code>) always stays in <code>capeml</code>; only the initial lookup step (<code>write_taxa_map</code>) lives in <code>capemlTaxa</code>.</p>
 <p>A sample work flow for creating a taxonomic coverage:</p>
 <p>Install capemlTaxa only when you need to generate or refresh <code>taxa_map.csv</code>:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"caplter/capemlTaxa"</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"caplter/capemlTaxa"</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Example - draw taxonomic information from existing resource:</span></span>
 <span></span>
 <span><span class="va">taxa</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
@@ -247,7 +358,7 @@
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">scientific_name</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">capemlTaxa</span><span class="fu">::</span><span class="fu">write_taxa_map</span><span class="op">(</span></span>
+<span><span class="fu">capemlTaxa</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/capemlTaxa/man/write_taxa_map.html" class="external-link">write_taxa_map</a></span><span class="op">(</span></span>
 <span>  taxa_df  <span class="op">=</span> <span class="va">taxa</span>,</span>
 <span>  taxa_col <span class="op">=</span> <span class="va">scientific_name</span></span>
 <span><span class="op">)</span></span>
@@ -261,7 +372,7 @@
 <span></span>
 <span><span class="va">gambelQuail</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>taxName <span class="op">=</span> <span class="st">"Callipepla gambelii"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">capemlTaxa</span><span class="fu">::</span><span class="fu">write_taxa_map</span><span class="op">(</span></span>
+<span><span class="fu">capemlTaxa</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/capemlTaxa/man/write_taxa_map.html" class="external-link">write_taxa_map</a></span><span class="op">(</span></span>
 <span>  taxa_df  <span class="op">=</span> <span class="va">gambelQuail</span>,</span>
 <span>  taxa_col <span class="op">=</span> <span class="va">taxName</span> </span>
 <span><span class="op">)</span></span>
@@ -275,65 +386,75 @@
 <h4 id="people">people<a class="anchor" aria-label="anchor" href="#people"></a>
 </h4>
 <p>Project personnel metadata in the form of <code>&lt;creator&gt;</code>, <code>&lt;metadataProvider&gt;</code>, and <code>&lt;associatedParty&gt;</code> are provided via the <code>people.yaml</code> configuration file. The following example illustrates personnel metadata for two <code>&lt;creators&gt;</code>, and one each <code>&lt;metadataProvider&gt;</code> and <code>&lt;associatedParty&gt;</code>.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Gannon</span></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Richard</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> creator</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> rgannon@cardinals.usfl</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> 1111-1111-11x1-1111</span></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Carrol</span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Pete</span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> creator</span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> pcarroll@seahawks.usfl</span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> 2222-2x22-2222-2222</span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Payton</span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Sean</span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> metadataProvider</span></span>
-<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> spayton@broncos.usfl</span></span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Jim</span></span>
-<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Harbaugh</span></span>
-<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> associatedParty</span></span>
-<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a><span class="at">  </span><span class="fu">project_role</span><span class="kw">:</span><span class="at"> </span><span class="st">"head coach"</span></span>
-<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> jharbaugh@chargers.usfl</span></span>
-<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> 3x33-3333-3333-2222</span></span>
-<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span></code></pre></div>
-<p>If personnel are involved with many or repeated projects, it may be easier to keep personnel metadata in a file that <code>people.yaml</code> can reference. Below is an example of the same personnel metadata but drawing from a tabular csv file of personnel metadata. In this case, the tabular csv file contains most of the details (e.g., email, orcid) so we do not have to include those details in the yaml, and partial matching is supported so we do not have to pass the full names. We pass the location of the personnel tabular metadata file with <code>data_source</code>. We can also mix and match providing metadata via yaml and drawing from a tabular file. For example metadata pertaining to Pete Carrol are passed via yaml whereas metadata for all other personnel are drawn from the tabular file, with the presence of a <code>data_source</code> providing the indication to generate EML metadata from the details provided in the yaml or draw them from a tabular file.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Ganon</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Ri</span></span>
+<div class="sourceCode" id="cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Gannon</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Richard</span></span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> creator</span></span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="st">"path/file.csv"</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> rgannon@cardinals.usfl</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> 1111-1111-11x1-1111</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
 <span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Carrol</span></span>
 <span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Pete</span></span>
 <span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
 <span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> creator</span></span>
-<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> pcarroll@seahawks.nfl</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> pcarroll@seahawks.usfl</span></span>
 <span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> 2222-2x22-2222-2222</span></span>
 <span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Payt</span></span>
-<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Se</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Payton</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Sean</span></span>
 <span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> </span></span>
-<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> metadataProvider</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> spayton@broncos.usfl</span></span>
 <span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="st">"path/file.csv"</span></span>
-<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Harbaugh</span></span>
-<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Jim</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Jim</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Harbaugh</span></span>
 <span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
 <span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> associatedParty</span></span>
 <span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a><span class="at">  </span><span class="fu">project_role</span><span class="kw">:</span><span class="at"> </span><span class="st">"head coach"</span></span>
-<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="st">"path/file.csv"</span></span></code></pre></div>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> jharbaugh@chargers.usfl</span></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> 3x33-3333-3333-2222</span></span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span></code></pre></div>
+<p>If personnel are involved with many or repeated projects, it may be easier to keep personnel metadata in a file that <code>people.yaml</code> can reference. Below is an example of the same personnel metadata but drawing from a tabular csv file of personnel metadata. In this case, the tabular csv file contains most of the details (e.g., email, orcid) so we do not have to include those details in the yaml, and partial matching is supported so we do not have to pass the full names. We pass the location of the personnel tabular metadata file with <code>data_source</code>. We can also mix and match providing metadata via yaml and drawing from a tabular file. For example metadata pertaining to Pete Carrol are passed via yaml whereas metadata for all other personnel are drawn from the tabular file, with the presence of a <code>data_source</code> providing the indication to generate EML metadata from the details provided in the yaml or draw them from a tabular file.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Ganon</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Ri</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> creator</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="st">"path/file.csv"</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Carrol</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Pete</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> creator</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> pcarroll@seahawks.nfl</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> 2222-2x22-2222-2222</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Payt</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Se</span></span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> </span></span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="st">"path/file.csv"</span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Harbaugh</span></span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Jim</span></span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="at">  </span><span class="fu">middle_name</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> associatedParty</span></span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a><span class="at">  </span><span class="fu">project_role</span><span class="kw">:</span><span class="at"> </span><span class="st">"head coach"</span></span>
+<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a><span class="at">  </span><span class="fu">email</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a><span class="at">  </span><span class="fu">orcid</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> </span><span class="st">"path/file.csv"</span></span></code></pre></div>
+<p>Rather than repeating the directory path in each entry, set <code>people_source</code> in <code>config.yaml</code> once and use <code>data_source: config</code>:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># config.yaml</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="fu">people_source</span><span class="kw">:</span><span class="at"> ~/path/to/personnel_directory.csv</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co"># people.yaml</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">last_name</span><span class="kw">:</span><span class="at"> Payton</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="at">  </span><span class="fu">first_name</span><span class="kw">:</span><span class="at"> Sean</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="at">  </span><span class="fu">role_type</span><span class="kw">:</span><span class="at"> creator, metadataProvider</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="at">  </span><span class="fu">data_source</span><span class="kw">:</span><span class="at"> config</span></span></code></pre></div>
+<p>A directory lookup (by last, then first name; case-insensitive, partial) must match exactly one person, otherwise <code>create_dataset</code> stops. An empty <code>data_source</code> means the entry’s own values are used. A person who is both creator and metadata provider can list both in <code>role_type</code> (<code>creator, metadataProvider</code>); an associated party needs its own entry. <code>write_template_people</code> drafts <code>people.yaml</code> from an investigator’s metadata template, using <code>data_source: config</code> for people found in the directory and the template’s values for anyone else.</p>
 <p>If employing a tabular csv file to generate personnel metadata, it must have the following structure:</p>
 <table style="width:100%;" class="table">
 <colgroup>
@@ -397,15 +518,15 @@
 <ol start="4" style="list-style-type: decimal">
 <li>Add the data entity details (e.g., data object name, description) to the <code>data_objects.yaml</code> file in the project directory. An entry for a dataTable where the data object in the R environment is titled <code>datasonde_record</code> might look like the following:</li>
 </ol>
-<div class="sourceCode" id="cb9"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">datasonde_record</span><span class="kw">:</span></span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> table</span></span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="at">  </span><span class="fu">dfname</span><span class="kw">:</span><span class="at"> datasonde_record</span></span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="at">  </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"record of datasonde readings in the Tempe Town Lake, Tempe, Arizona, USA"</span></span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="at">  </span><span class="fu">dateRangeField</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="at">  </span><span class="fu">overwrite</span><span class="kw">:</span><span class="at"> </span><span class="ch">TRUE</span></span>
-<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="at">  </span><span class="fu">projectNaming</span><span class="kw">:</span><span class="at"> </span><span class="ch">TRUE</span></span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="at">  </span><span class="fu">missingValueCode</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="at">  </span><span class="fu">additional_information</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">datasonde_record</span><span class="kw">:</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> table</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="at">  </span><span class="fu">dfname</span><span class="kw">:</span><span class="at"> datasonde_record</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="at">  </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"record of datasonde readings in the Tempe Town Lake, Tempe, Arizona, USA"</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="at">  </span><span class="fu">dateRangeField</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="at">  </span><span class="fu">overwrite</span><span class="kw">:</span><span class="at"> </span><span class="ch">TRUE</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="at">  </span><span class="fu">projectNaming</span><span class="kw">:</span><span class="at"> </span><span class="ch">TRUE</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="at">  </span><span class="fu">missingValueCode</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="at">  </span><span class="fu">additional_information</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span></code></pre></div>
 <ol start="5" style="list-style-type: decimal">
 <li>when the dataset is created, any numeric attributes that had custom (i.e., not in the EML schemas) will be listed in a <code>custom_units.yaml</code> template file where a description can be provided.</li>
 </ol>
@@ -419,29 +540,29 @@
 <li>units that are outside the EML standard unit library (e.g., custom, QUDT) are added to a <code>custom_units.yaml</code> file in the project directory</li>
 </ul>
 <p>We can invoke <code>create_dataTable</code> outside of building a dataset, which can be helpful for previewing dataTable EML metadata before it goes into a xml file or debugging. A workflow around <code>create_dataTable</code> might look like this:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>my_table <span class="ot">&lt;-</span> import <span class="sc">/</span> generate...process...</span>
-<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co"># Note: the `try` block facilitates knitting the entire document even if the</span></span>
-<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co"># attributes and factors yaml files already exist since they will not be</span></span>
-<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co"># overwritten unless the overwrite flag is set, thus aborting the knit.</span></span>
-<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="fu">try</span>({</span>
-<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>  capeml<span class="sc">::</span><span class="fu">write_attributes</span>(my_table, <span class="at">overwrite =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>  capeml<span class="sc">::</span><span class="fu">write_factors</span>(my_table, <span class="at">overwrite =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>})</span>
-<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a></span>
-<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>my_table_desc <span class="ot">&lt;-</span> <span class="st">"description of the table"</span></span>
-<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a></span>
-<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co"># create_dataTable() accepts additionalInfo but is not required</span></span>
-<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a></span>
-<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a>my_additional_info <span class="ot">&lt;-</span> <span class="st">"more metadata""</span></span>
-<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a></span>
-<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="st">my_table_DT &lt;- capeml::create_dataTable(</span></span>
-<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="st">  dfname                  = my_table,</span></span>
-<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="st">  description             = my_table_desc,</span></span>
-<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="st">  dateRangeField          = "</span>my_date_field<span class="st">",</span></span>
-<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="st">  additional_information  = my_additional_info</span></span>
-<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="st">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>my_table <span class="ot">&lt;-</span> import <span class="sc">/</span> generate...process...</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co"># Note: the `try` block facilitates knitting the entire document even if the</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co"># attributes and factors yaml files already exist since they will not be</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co"># overwritten unless the overwrite flag is set, thus aborting the knit.</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="fu">try</span>({</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>  capeml<span class="sc">::</span><span class="fu">write_attributes</span>(my_table, <span class="at">overwrite =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  capeml<span class="sc">::</span><span class="fu">write_factors</span>(my_table, <span class="at">overwrite =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>})</span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a>my_table_desc <span class="ot">&lt;-</span> <span class="st">"description of the table"</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co"># create_dataTable() accepts additionalInfo but is not required</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a></span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a>my_additional_info <span class="ot">&lt;-</span> <span class="st">"more metadata""</span></span>
+<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" tabindex="-1"></a><span class="st">my_table_DT &lt;- capeml::create_dataTable(</span></span>
+<span id="cb12-19"><a href="#cb12-19" tabindex="-1"></a><span class="st">  dfname                  = my_table,</span></span>
+<span id="cb12-20"><a href="#cb12-20" tabindex="-1"></a><span class="st">  description             = my_table_desc,</span></span>
+<span id="cb12-21"><a href="#cb12-21" tabindex="-1"></a><span class="st">  dateRangeField          = "</span>my_date_field<span class="st">",</span></span>
+<span id="cb12-22"><a href="#cb12-22" tabindex="-1"></a><span class="st">  additional_information  = my_additional_info</span></span>
+<span id="cb12-23"><a href="#cb12-23" tabindex="-1"></a><span class="st">)</span></span></code></pre></div>
 <p><strong>overview: create a EML otherEntity</strong></p>
 <p>A EML object of type otherEntity is created from a single file. To document a directory (e.g., the files that constitute a shapefile), zip the directory first and pass the zip file to the target_file_or_directory argument; a zip file that contains a shapefile is documented with the format “Esri Shapefile (zipped)”.</p>
 <p>With project naming, a renamed copy of the file is written to the working directory. If that renamed copy already exists, <code><a href="reference/create_otherEntity.html">create_otherEntity()</a></code> will stop unless the overwrite argument is set to TRUE.</p>
@@ -449,7 +570,7 @@
 <p>As with <code><a href="reference/create_dataTable.html">create_dataTable()</a></code>, <code><a href="reference/create_otherEntity.html">create_otherEntity()</a></code> can also take advantage of the <code><a href="reference/write_attributes.html">write_attributes()</a></code> and <code><a href="reference/write_factors.html">write_factors()</a></code> services of capeml. An example of where you might want to use these features would be when documenting a spatial resource that cannot be documented as type <code>spatialRaster</code> or <code>spatialVector</code> (e.g., because the resource is projected in a coordinate reference system that is not part of the EML schema). To use these services with a zipped directory, create an object in R with the same name as the zip file (sans extension), then pass that object to <code><a href="reference/write_attributes.html">write_attributes()</a></code> and <code><a href="reference/write_factors.html">write_factors()</a></code> - capeml will look for the resulting attribute and factor (if relevant) yaml files and match them to the zip file name (see following for an example).</p>
 <p><em>example: create a EML otherEntity with attribute metadata for a file that cannot be read into R</em></p>
 <p>Some files cannot be read into R, or are too large to read, so <code><a href="reference/write_attributes.html">write_attributes()</a></code> and <code><a href="reference/write_factors.html">write_factors()</a></code> cannot construct templates from them. An example is a zip file of LiDAR point clouds in LAZ format: each point record has fields such as X, Y, Z, and Classification that should be documented as attributes, but the archive cannot be read as a table. Instead, <code><a href="reference/write_other_attributes.html">write_other_attributes()</a></code> and <code><a href="reference/write_other_factors.html">write_other_factors()</a></code> construct blank templates from attribute names and classes that we provide. The EML schema permits attribute metadata for any otherEntity regardless of file format.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># point record fields of the LiDAR point clouds (LAZ) in lidar_tiles.zip</span></span>
 <span><span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/write_other_attributes.html">write_other_attributes</a></span><span class="op">(</span></span>
 <span>  target_file    <span class="op">=</span> <span class="st">"lidar_tiles.zip"</span>,</span>
@@ -473,7 +594,7 @@
 <p>Attributes must describe variables that exist within the file. Details about the file itself (e.g., author, number of files in an archive, version) are not attributes; provide those in the <code>description</code> or <code>additional_information</code>. Missing value codes are not supported in these templates. <code><a href="reference/create_otherEntity.html">create_otherEntity()</a></code> reads the annotated templates (as part of <code>data_objects.yaml</code> or called directly) and stops with a list of any required fields that are blank. See <code><a href="reference/write_other_attributes.html">?write_other_attributes</a></code> for details.</p>
 <p><em>example: create a EML otherEntity for a vector data object</em></p>
 <p>In this example, we will generate EML otherEntity metadata for a ESRI shapefile titled UEI_Features_CAPLTER_2010_2017_JAB.shp (plus <em>.dbf,</em> .prj, and other shapefile files) that is in a directory of the same name, which we have zipped to UEI_Features_CAPLTER_2010_2017_JAB.zip.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Read the data into R, here a shapefile using the sf package being careful to</span></span>
 <span><span class="co"># name the resulting object in the R environment with the same name of the</span></span>
 <span><span class="co"># directory housing the shapefiles (i.e., UEI_Features_CAPLTER_2010_2017_JAB).</span></span>
@@ -497,36 +618,21 @@
 <span><span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/write_attributes.html">write_attributes</a></span><span class="op">(</span><span class="va">UEI_Features_CAPLTER_2010_2017_JAB</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/write_factors.html">write_factors</a></span><span class="op">(</span><span class="va">UEI_Features_CAPLTER_2010_2017_JAB</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>As with a dataTable, we add the otherEntity details to the <code>data_objects.yaml</code> file.</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">UEI_Features_CAPLTER_2010_2017_JAB</span><span class="kw">:</span></span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> other</span></span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="at">  </span><span class="fu">target_file_or_directory</span><span class="kw">:</span><span class="at"> UEI_Features_CAPLTER_2010_2017_JAB.zip</span></span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="at">  </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"compilation of pre-existing..."</span></span>
-<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="at">  </span><span class="fu">overwrite</span><span class="kw">:</span><span class="at"> </span><span class="ch">FALSE</span></span>
-<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="at">  </span><span class="fu">projectNaming</span><span class="kw">:</span><span class="at"> </span><span class="ch">FALSE</span></span>
-<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="at">  </span><span class="fu">additional_information</span><span class="kw">:</span><span class="at"> </span><span class="st">"This is a spatial data object..."</span></span></code></pre></div>
-<p>As with <code>create_dataTable</code>, we can call <code>create_otherEntity</code> outside of <code>data_objects.yaml</code> for previewing and debugging:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>uei_features_other <span class="ot">&lt;-</span> capeml<span class="sc">::</span><span class="fu">create_otherEntity</span>(</span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="at">target_file_or_directory =</span> <span class="st">"data/UEI_Features_CAPLTER_2010_2017_JAB.zip"</span>,</span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">description              =</span> <span class="st">"compilation of pre-existing..."</span></span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="at">additional_information   =</span> <span class="st">"This is a spatial data object..."</span></span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>)</span></code></pre></div>
-<p><em>example create a EML otherEntity for a raster data object</em></p>
-<p>If the raster data are not categorical, we can simply pass raster value details to the <code>entity_value_description</code> parameter and add the raster file details to the <code>data_objects.yaml.</code></p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">well_water_use</span><span class="kw">:</span></span>
+<div class="sourceCode" id="cb15"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">UEI_Features_CAPLTER_2010_2017_JAB</span><span class="kw">:</span></span>
 <span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> other</span></span>
-<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="at">  </span><span class="fu">target_file_or_directory</span><span class="kw">:</span><span class="at"> </span><span class="st">"well_water_use.img"</span></span>
-<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="at">  </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Change of groundwater usage..."</span></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="at">  </span><span class="fu">target_file_or_directory</span><span class="kw">:</span><span class="at"> UEI_Features_CAPLTER_2010_2017_JAB.zip</span></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="at">  </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"compilation of pre-existing..."</span></span>
 <span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="at">  </span><span class="fu">overwrite</span><span class="kw">:</span><span class="at"> </span><span class="ch">FALSE</span></span>
 <span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="at">  </span><span class="fu">projectNaming</span><span class="kw">:</span><span class="at"> </span><span class="ch">FALSE</span></span>
-<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="at">  </span><span class="fu">additional_information</span><span class="kw">:</span><span class="at"> </span><span class="st">"This is a spatial data object..."</span></span>
-<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="at">  </span><span class="fu">entity_value_description</span><span class="kw">:</span><span class="at"> </span><span class="st">"acre-feet"</span></span></code></pre></div>
-<p>If the raster data are categorical, we can construct a template to provide metadata about the factor levels using the <code>write_raster_factors()</code> tool from the capemlGIS package. <code>write_raster_factors()</code> works similarly to capeml’s <code><a href="reference/write_factors.html">write_factors()</a></code> but accommodates the matrix structure and single data type of raster data. In the example below, the well_water_use raster features changes in water level - the changes are in units of acre-feet but the changes are binned in ranges such that the values are categorical. We can use the <code>capemlGIS::write_raster_factors</code> function to generate a metadata template (well_water_use.yaml) in the working directory that we can use do document the details of the categories, which will be read when the otherEntity EML is generated.</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>well_water_use <span class="ot">&lt;-</span> read raster data <span class="st">"well_water_use.img"</span></span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>capemlGIS<span class="sc">::</span><span class="fu">write_raster_factors</span>(</span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">raster_entity =</span> well_water_use,</span>
-<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>  <span class="at">value_name    =</span> <span class="st">"acre-feet"</span></span>
-<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>)</span></code></pre></div>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="at">  </span><span class="fu">additional_information</span><span class="kw">:</span><span class="at"> </span><span class="st">"This is a spatial data object..."</span></span></code></pre></div>
+<p>As with <code>create_dataTable</code>, we can call <code>create_otherEntity</code> outside of <code>data_objects.yaml</code> for previewing and debugging:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>uei_features_other <span class="ot">&lt;-</span> capeml<span class="sc">::</span><span class="fu">create_otherEntity</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="at">target_file_or_directory =</span> <span class="st">"data/UEI_Features_CAPLTER_2010_2017_JAB.zip"</span>,</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="at">description              =</span> <span class="st">"compilation of pre-existing..."</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>  <span class="at">additional_information   =</span> <span class="st">"This is a spatial data object..."</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>)</span></code></pre></div>
+<p><em>example create a EML otherEntity for a raster data object</em></p>
+<p>If the raster data are not categorical, we can simply pass raster value details to the <code>entity_value_description</code> parameter and add the raster file details to the <code>data_objects.yaml.</code></p>
 <div class="sourceCode" id="cb17"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">well_water_use</span><span class="kw">:</span></span>
 <span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> other</span></span>
 <span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a><span class="at">  </span><span class="fu">target_file_or_directory</span><span class="kw">:</span><span class="at"> </span><span class="st">"well_water_use.img"</span></span>
@@ -534,32 +640,47 @@
 <span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a><span class="at">  </span><span class="fu">overwrite</span><span class="kw">:</span><span class="at"> </span><span class="ch">FALSE</span></span>
 <span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a><span class="at">  </span><span class="fu">projectNaming</span><span class="kw">:</span><span class="at"> </span><span class="ch">FALSE</span></span>
 <span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="at">  </span><span class="fu">additional_information</span><span class="kw">:</span><span class="at"> </span><span class="st">"This is a spatial data object..."</span></span>
-<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="at">  </span><span class="fu">entity_value_description</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span></code></pre></div>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="at">  </span><span class="fu">entity_value_description</span><span class="kw">:</span><span class="at"> </span><span class="st">"acre-feet"</span></span></code></pre></div>
+<p>If the raster data are categorical, we can construct a template to provide metadata about the factor levels using the <code>write_raster_factors()</code> tool from the capemlGIS package. <code>write_raster_factors()</code> works similarly to capeml’s <code><a href="reference/write_factors.html">write_factors()</a></code> but accommodates the matrix structure and single data type of raster data. In the example below, the well_water_use raster features changes in water level - the changes are in units of acre-feet but the changes are binned in ranges such that the values are categorical. We can use the <code>capemlGIS::write_raster_factors</code> function to generate a metadata template (well_water_use.yaml) in the working directory that we can use do document the details of the categories, which will be read when the otherEntity EML is generated.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>well_water_use <span class="ot">&lt;-</span> read raster data <span class="st">"well_water_use.img"</span></span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>capemlGIS<span class="sc">::</span><span class="fu">write_raster_factors</span>(</span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>  <span class="at">raster_entity =</span> well_water_use,</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>  <span class="at">value_name    =</span> <span class="st">"acre-feet"</span></span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">well_water_use</span><span class="kw">:</span></span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a><span class="at">  </span><span class="fu">type</span><span class="kw">:</span><span class="at"> other</span></span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a><span class="at">  </span><span class="fu">target_file_or_directory</span><span class="kw">:</span><span class="at"> </span><span class="st">"well_water_use.img"</span></span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a><span class="at">  </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"Change of groundwater usage..."</span></span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a><span class="at">  </span><span class="fu">overwrite</span><span class="kw">:</span><span class="at"> </span><span class="ch">FALSE</span></span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a><span class="at">  </span><span class="fu">projectNaming</span><span class="kw">:</span><span class="at"> </span><span class="ch">FALSE</span></span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="at">  </span><span class="fu">additional_information</span><span class="kw">:</span><span class="at"> </span><span class="st">"This is a spatial data object..."</span></span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="at">  </span><span class="fu">entity_value_description</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span></code></pre></div>
 <p><strong>annotations</strong></p>
 <p><code>capeml</code> supports adding semantic annotations to attributes. This is facilitated by adding <em>propertyURI</em>, <em>propertyLabel</em>, <em>valueURI</em>, and <em>valueLabel</em> details to the <code>_attrs.yaml</code> file for a data object. <em>Example, add semantic annotation (and other) metadata to the datetime field of a data object…</em></p>
-<div class="sourceCode" id="cb18"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">datetime</span><span class="kw">:</span></span>
-<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="at">  </span><span class="fu">attributeName</span><span class="kw">:</span><span class="at"> datetime</span></span>
-<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a><span class="at">  </span><span class="fu">attributeDefinition</span><span class="kw">:</span><span class="at"> </span><span class="st">'date and time (UTC-7) of data capture'</span></span>
-<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a><span class="at">  </span><span class="fu">propertyURI</span><span class="kw">:</span><span class="at"> </span><span class="st">'http://ecoinformatics.org/oboe/oboe.1.2/oboe-core.owl#containsMeasurementsOfType'</span></span>
-<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a><span class="at">  </span><span class="fu">propertyLabel</span><span class="kw">:</span><span class="at"> </span><span class="st">'contains measurements of type'</span></span>
-<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a><span class="at">  </span><span class="fu">valueURI</span><span class="kw">:</span><span class="at"> </span><span class="st">'http://purl.dataone.org/odo/ECSO_00002043'</span></span>
-<span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a><span class="at">  </span><span class="fu">valueLabel</span><span class="kw">:</span><span class="at"> </span><span class="st">'date and time of measurement'</span></span>
-<span id="cb18-8"><a href="#cb18-8" tabindex="-1"></a><span class="at">  </span><span class="fu">columnClasses</span><span class="kw">:</span><span class="at"> Date</span></span>
-<span id="cb18-9"><a href="#cb18-9" tabindex="-1"></a><span class="at">  </span><span class="fu">formatString</span><span class="kw">:</span><span class="at"> YYYY-MM-DD</span></span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">datetime</span><span class="kw">:</span></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a><span class="at">  </span><span class="fu">attributeName</span><span class="kw">:</span><span class="at"> datetime</span></span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a><span class="at">  </span><span class="fu">attributeDefinition</span><span class="kw">:</span><span class="at"> </span><span class="st">'date and time (UTC-7) of data capture'</span></span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a><span class="at">  </span><span class="fu">propertyURI</span><span class="kw">:</span><span class="at"> </span><span class="st">'http://ecoinformatics.org/oboe/oboe.1.2/oboe-core.owl#containsMeasurementsOfType'</span></span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a><span class="at">  </span><span class="fu">propertyLabel</span><span class="kw">:</span><span class="at"> </span><span class="st">'contains measurements of type'</span></span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a><span class="at">  </span><span class="fu">valueURI</span><span class="kw">:</span><span class="at"> </span><span class="st">'http://purl.dataone.org/odo/ECSO_00002043'</span></span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a><span class="at">  </span><span class="fu">valueLabel</span><span class="kw">:</span><span class="at"> </span><span class="st">'date and time of measurement'</span></span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a><span class="at">  </span><span class="fu">columnClasses</span><span class="kw">:</span><span class="at"> Date</span></span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a><span class="at">  </span><span class="fu">formatString</span><span class="kw">:</span><span class="at"> YYYY-MM-DD</span></span></code></pre></div>
 <p><strong>units</strong></p>
 <p><code>capeml</code> supports the following unit types: (1) units in the EML standard library, (2) custom units, and (3) units documented by QUDT. QUDT is the preferred form of units, and the example below for the <em>Temp_deg_C</em> variable illustrates adding Celsius unit metadata.</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">Temp_deg_C</span><span class="kw">:</span></span>
-<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a><span class="at">  </span><span class="fu">attributeName</span><span class="kw">:</span><span class="at"> Temp_deg_C</span></span>
-<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a><span class="at">  </span><span class="fu">attributeDefinition</span><span class="kw">:</span><span class="at"> </span><span class="st">'temperature as measured by the sensor'</span></span>
-<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a><span class="at">  </span><span class="fu">propertyURI</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a><span class="at">  </span><span class="fu">propertyLabel</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a><span class="at">  </span><span class="fu">valueURI</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a><span class="at">  </span><span class="fu">valueLabel</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
-<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="at">  </span><span class="fu">unit</span><span class="kw">:</span><span class="at"> </span><span class="st">'DEG_C'</span></span>
-<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="at">  </span><span class="fu">numberType</span><span class="kw">:</span><span class="at"> real</span></span>
-<span id="cb19-10"><a href="#cb19-10" tabindex="-1"></a><span class="at">  </span><span class="fu">minimum</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.0</span></span>
-<span id="cb19-11"><a href="#cb19-11" tabindex="-1"></a><span class="at">  </span><span class="fu">maximum</span><span class="kw">:</span><span class="at"> </span><span class="fl">44.88</span></span>
-<span id="cb19-12"><a href="#cb19-12" tabindex="-1"></a><span class="at">  </span><span class="fu">columnClasses</span><span class="kw">:</span><span class="at"> numeric</span></span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">Temp_deg_C</span><span class="kw">:</span></span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a><span class="at">  </span><span class="fu">attributeName</span><span class="kw">:</span><span class="at"> Temp_deg_C</span></span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a><span class="at">  </span><span class="fu">attributeDefinition</span><span class="kw">:</span><span class="at"> </span><span class="st">'temperature as measured by the sensor'</span></span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a><span class="at">  </span><span class="fu">propertyURI</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a><span class="at">  </span><span class="fu">propertyLabel</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a><span class="at">  </span><span class="fu">valueURI</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a><span class="at">  </span><span class="fu">valueLabel</span><span class="kw">:</span><span class="at"> </span><span class="ch">~</span></span>
+<span id="cb21-8"><a href="#cb21-8" tabindex="-1"></a><span class="at">  </span><span class="fu">unit</span><span class="kw">:</span><span class="at"> </span><span class="st">'DEG_C'</span></span>
+<span id="cb21-9"><a href="#cb21-9" tabindex="-1"></a><span class="at">  </span><span class="fu">numberType</span><span class="kw">:</span><span class="at"> real</span></span>
+<span id="cb21-10"><a href="#cb21-10" tabindex="-1"></a><span class="at">  </span><span class="fu">minimum</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.0</span></span>
+<span id="cb21-11"><a href="#cb21-11" tabindex="-1"></a><span class="at">  </span><span class="fu">maximum</span><span class="kw">:</span><span class="at"> </span><span class="fl">44.88</span></span>
+<span id="cb21-12"><a href="#cb21-12" tabindex="-1"></a><span class="at">  </span><span class="fu">columnClasses</span><span class="kw">:</span><span class="at"> numeric</span></span></code></pre></div>
 <p>Both custom and QUDT units are documented in a <code>custom_units.yaml</code> file that is written when the EML dataset is generated. In the case of QUDT units, they are listed only for schema compliance. For custom units, however, there is a description field for each custom units in <code>custom_units.yaml</code> where a description should be provided.</p>
 <p>In the case of QUDT units, these are documented also in a <code>annotations.yaml</code> file that is read when the EML eml is generated (this file does not need to be edited).</p>
 </div>
@@ -570,7 +691,7 @@
 <p><code><a href="reference/create_dataset.html">create_dataset()</a></code> will look for citation entities at the time of dataset construction so desired citation entities must exist in the R environment. <code>literatureCited</code> entities must be in a list named <code>citations</code>, and <code>usageCitation</code> entities must be a list named <code>usages</code>.</p>
 <p>Note that, unlike a <code>literatureCited</code> citation, a <code>usageCitation</code> is <strong>not</strong> wrapped in a citation tag.</p>
 <p><strong>literature cited</strong></p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cook</span>    <span class="op">&lt;-</span> <span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/create_citation.html">create_citation</a></span><span class="op">(</span><span class="st">"https://doi.org/10.1016/j.envpol.2018.04.013"</span><span class="op">)</span></span>
 <span><span class="va">sartory</span> <span class="op">&lt;-</span> <span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/create_citation.html">create_citation</a></span><span class="op">(</span><span class="st">"https://doi.org/10.1007/BF00031869"</span><span class="op">)</span></span>
 <span></span>
@@ -581,7 +702,7 @@
 <span>  <span class="op">)</span> <span class="co"># close list of citations</span></span>
 <span><span class="op">)</span> <span class="co"># close citation</span></span></code></pre></div>
 <p><strong>usage citations</strong></p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">brown</span> <span class="op">&lt;-</span> <span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/create_citation.html">create_citation</a></span><span class="op">(</span><span class="st">"https://doi.org/10.3389/fevo.2020.569730"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">usages</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">brown</span><span class="op">)</span> <span class="co"># close usages</span></span>
@@ -589,10 +710,10 @@
 <span><span class="va">dataset</span><span class="op">$</span><span class="va">usageCitation</span> <span class="op">&lt;-</span> <span class="va">usages</span></span></code></pre></div>
 <p><strong>citations that do not have a DOI</strong></p>
 <p>Though a DOI makes documenting references easy, we can add citations that do not have a DOI. There are many ways to address this but likely easiest is to get or create a citation for the reference in bibtex format. <a href="http://sourceforge.net/p/bibutils/home/Bibutils/" class="external-link">bibutils</a> is a helpful utility that can convert other citation formats, such as .ris, to bibtex. With bibutils, we can convert ris to an intermediate xml format and then to bibtex.</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> ~/Desktop/tellman_dissertation.ris https://repository.asu.edu/items/53734.ris</span>
-<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a><span class="fu">cat</span> tellman_dissertation.ris <span class="kw">|</span> <span class="ex">ris2xml</span> <span class="kw">|</span> <span class="ex">xml2bib</span> <span class="op">&gt;&gt;</span> tellman_dissertation.bib</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> ~/Desktop/tellman_dissertation.ris https://repository.asu.edu/items/53734.ris</span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a><span class="fu">cat</span> tellman_dissertation.ris <span class="kw">|</span> <span class="ex">ris2xml</span> <span class="kw">|</span> <span class="ex">xml2bib</span> <span class="op">&gt;&gt;</span> tellman_dissertation.bib</span></code></pre></div>
 <p>Once we have the citation in bibtex format, we can add it along with other citations as in the example below where we added the citation for the Tellman dissertation to a suite of citations generated with capeml’s <code>create_citiation</code> function.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tellman_2021</span> <span class="op">&lt;-</span> <span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/create_citation.html">create_citation</a></span><span class="op">(</span><span class="st">"https://doi.org/10.1016/j.worlddev.2020.105374"</span><span class="op">)</span></span>
 <span><span class="va">lerner_2018</span>  <span class="op">&lt;-</span> <span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/create_citation.html">create_citation</a></span><span class="op">(</span><span class="st">"https://doi.org/10.1016/j.cities.2018.06.009"</span><span class="op">)</span></span>
 <span><span class="va">eakin_2019</span>   <span class="op">&lt;-</span> <span class="fu">capeml</span><span class="fu">::</span><span class="fu"><a href="reference/create_citation.html">create_citation</a></span><span class="op">(</span><span class="st">"https://doi.org/10.5751/ES-11030-240315"</span><span class="op">)</span></span>

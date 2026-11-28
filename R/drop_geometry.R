@@ -21,6 +21,8 @@
 #' plain data frame or tibble with the active geometry column removed and the
 #' \code{"sf"} class dropped. Otherwise returns \code{x} unchanged.
 #'
+#' @keywords internal
+#'
 drop_geometry <- function(x) {
 
   if (inherits(x, "sf")) {

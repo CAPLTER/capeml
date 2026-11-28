@@ -31,7 +31,9 @@ name. A project (default is LTER) indicates contact and project details
 specific to the research. The abstract and methods must be in markdown
 format - package will look for these files (abstract.md, methods.md) in
 the project directory. Similarly for keywords, the package will look for
-a keywords.csv file in the project directory.
+keywords.yaml (or a legacy keywords.csv; having both is an error) in the
+project directory, and warns if any CAPLTER Keyword Set List keywords
+are missing.
 
 ## Note
 

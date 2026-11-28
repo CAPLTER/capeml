@@ -7,6 +7,8 @@
 #'
 #' @usage
 #' write_unit_dictionary()
+#'
+#' @keywords internal
 
 # .Deprecated(
 #   new     = "EML::get_unitList",

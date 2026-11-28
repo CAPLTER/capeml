@@ -38,6 +38,8 @@
 #'   targetFile = "CAP_1985.img")
 #' }
 #'
+#' @keywords internal
+#'
 
 zipRelatedFiles <- function(pathToFile, targetFile) {
 

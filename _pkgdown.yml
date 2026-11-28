@@ -1,3 +1,73 @@
 template:
   bootstrap: 5
   light-switch: true
+
+reference:
+- title: Project setup and configuration
+  contents:
+  - write_directory
+  - write_config
+  - write_template
+  - read_package_configuration
+  - get_locations
+  - find_template
+  - find_data_file
+  - starts_with("configure_")
+- title: Attributes, factors, and units
+  contents:
+  - write_attributes
+  - write_factors
+  - update_attributes
+  - write_other_attributes
+  - write_other_factors
+  - read_attributes
+  - read_attributes_file
+  - read_raster_attributes
+  - write_missing_values
+  - write_units
+  - get_custom_units
+  - get_unit_type
+  - get_annotations
+  - starts_with("qudt_table")
+- title: Data entities
+  contents:
+  - create_dataTable
+  - create_otherEntity
+  - create_entities_from_yaml
+  - harvest_dataTable
+  - create_distribution
+- title: People
+  contents:
+  - write_people_template
+  - write_template_people
+  - get_people
+- title: Keywords
+  contents:
+  - write_keywords
+  - write_template_keywords
+  - convert_keywords
+  - create_keywordSet
+- title: Coverage and citations
+  contents:
+  - create_geographic_coverage
+  - create_taxonomicCoverage
+  - create_taxa_list
+  - create_citation
+- title: Build the dataset and EML
+  contents:
+  - create_dataset
+  - create_eml
+  - write_cap_eml
+  - read_markdown
+- title: EDI repository
+  contents:
+  - edi_login
+  - get_next_version
+  - get_package_evaluation
+  - create_package
+- title: CAP LTER boilerplate
+  contents:
+  - cap_ror
+  - starts_with("cap")
+  - starts_with("gios")
+  - lterAccess

@@ -17,6 +17,8 @@ Helper functions for the creation of dataset metadata for dataTable and otherEnt
 
 A template work flow is available as part of this package. The template is automatically generated if a new project is created with `write_directory`, which also generates a `config.yaml` file and new directory, or with the `write_template` function.
 
+Changes between versions are summarized in [NEWS.md](NEWS.md).
+
 ### installation
 
 Install from GitHub with [pak](https://pak.r-lib.org/):
@@ -25,6 +27,23 @@ Install from GitHub with [pak](https://pak.r-lib.org/):
 
 pak::pak("CAPLTER/capeml")
 ```
+
+Drafting metadata from an investigator's metadata template (xlsx) additionally requires the [readxl](https://readxl.tidyverse.org/) package.
+
+### AI-assisted workflow (optional): capemlAI
+
+capeml is complete on its own; nothing in it requires AI tools. [capemlAI](https://github.com/CAPLTER/capemlAI) is an optional companion: a set of narrow agent skills for Claude Code or Codex that help the information manager (IM) with the parts of a capeml workflow that are tedious or easy to get wrong:
+
+| skill | helps with | capeml input |
+|---|---|---|
+| `capeml-qc` | profiling raw data; comparing raw with cleaned CSVs | your cleaning code |
+| `capeml-attributes` | filling attribute definitions, units, and codes from the investigator's template | `*_attrs.yaml`, `*_factors.yaml` |
+| `capeml-data-objects` | drafting and checking entity entries | `data_objects.yaml` |
+| `capeml-people` | drafting people and checking them against the personnel directory | `people.yaml` |
+| `capeml-keywords` | LTER controlled vocabulary, core areas, CAP IRTs | `keywords.yaml` |
+| `capeml-coverage` | temporal, geographic, and taxonomic coverage from the data | coverage chunk, `taxa_map.csv` |
+
+The skills run only when called by name, base every finding on code output saved in a `review/` directory, write drafts there for the IM to accept, and never edit submitted files, render the workflow, build EML, or contact EDI. The IM remains responsible for everything published. See the capemlAI README for installation and use.
 
 ### options
 
@@ -40,7 +59,7 @@ Most EML-generating functions in the capeml ecosystem will create both physical 
 
 #### new projects
 
-For new projects, `write_directory` will create a project directory at the current (default) or specified path. The package scope and number (e.g., "edi", 521) are passed as arguments, with the package name (i.e., scope + identifier) becoming the directory name. Within the newly created directory, a template work flow as a Quarto (qmd) file with the package scope and number as the file name is generated. Additional files include a `config.yaml` for providing project-level metadata, a `people.yaml` for providing project personnel details (see below), and a `keywords.csv` file for providing project keywords. In `config.yaml`, the provided scope and package identifier are generated as parameters. Note that each of these template files can be generated outside of `write_directory` with package functions (see below).
+For new projects, `write_directory` will create a project directory at the current (default) or specified path. The package scope and number (e.g., "edi", 521) are passed as arguments, with the package name (i.e., scope + identifier) becoming the directory name. Within the newly created directory, a template work flow as a Quarto (qmd) file with the package scope and number as the file name is generated. Additional files include a `config.yaml` for providing project-level metadata, a `people.yaml` for providing project personnel details (see below), and a `keywords.yaml` file for providing project keywords. In `config.yaml`, the provided scope and package identifier are generated as parameters. Note that each of these template files can be generated outside of `write_directory` with package functions (see below).
 
 Creating a new project from the command line (*sensu* below) then opening it with R is a convenient approach.
 
@@ -60,7 +79,20 @@ For existing projects, we can generate any of the needed configuration files wit
 - `write_config` generates `config.yaml` with the package scope and identifier (e.g., "edi", 521) passed as an argument to the function. A version number can optionally be passed as a separate argument to hard-code the package version (see below).
 - `write_template` generates a template work flow as a Quarto (qmd) file named with the package scope and identifier.
 - `write_people_template` generates a template yaml file for providing metadata regarding project personnel.
-- `write_keywords` generates a template csv file for providing metadata regarding project keywords.
+- `write_keywords` generates a template yaml file (`keywords.yaml`) for providing metadata regarding project keywords.
+
+When the investigator supplied a metadata template (xlsx), `write_template_people` and `write_template_keywords` draft `people.yaml` and `keywords.yaml` from its personnel and keywords sheets (see the template work flow). Neither overwrites an existing file.
+
+#### config.yaml
+
+| key | purpose |
+|---|---|
+| `scope`, `identifier` | package name (e.g., knb-lter-cap.716); required |
+| `version` | optional; hard-codes the package version (see below) |
+| `title`, `maintenance`, `geographic_description` | dataset title, maintenance status, and default geographic description |
+| `metadata_path` | optional; directory for attribute and factor templates (default: working directory) |
+| `data_path` | optional; one or more directories searched for data files |
+| `people_source` | optional; path to the personnel directory CSV used by `data_source: config` in `people.yaml` |
 
 ### construct a dataset
 
@@ -94,7 +126,20 @@ The `create_dataset` function will look for a `abstract.md` file in the working 
 
 #### keywords
 
-`write_keywords` creates a template as a csv file for supplying dataset keywords. The `create_dataset` function will look for a `keywords.csv` file in the working directory or at the path provided if specified.
+Keywords are provided in `keywords.yaml`: a list of thesauri, each with its keywords and an optional keyword type (e.g., theme, place). `write_keywords` creates a template that includes the CAP LTER boilerplate keywords (CAPLTER Keyword Set List); `write_template_keywords` drafts the file from the keywords sheet of an investigator's metadata template.
+
+```yaml
+- thesaurus: LTER controlled vocabulary
+  keywords:
+  - keyword: urban
+    type: theme
+- thesaurus: CAPLTER Keyword Set List
+  keywords:
+  - keyword: cap lter
+    type: theme
+```
+
+`create_dataset` reads `keywords.yaml` (or `keywords.yml`). Packages from earlier versions may still use `keywords.csv`, which is read as before; `convert_keywords()` migrates a CSV to `keywords.yaml` (and renames the CSV to `keywords.csv.bak`). Having both a CSV and a YAML keywords file is an error, and `create_dataset` warns if the CAP LTER boilerplate keywords are missing.
 
 #### methods
 
@@ -270,6 +315,21 @@ If personnel are involved with many or repeated projects, it may be easier to ke
   orcid: ~
   data_source: "path/file.csv"
 ```
+
+Rather than repeating the directory path in each entry, set `people_source` in `config.yaml` once and use `data_source: config`:
+
+```yaml
+# config.yaml
+people_source: ~/path/to/personnel_directory.csv
+
+# people.yaml
+- last_name: Payton
+  first_name: Sean
+  role_type: creator, metadataProvider
+  data_source: config
+```
+
+A directory lookup (by last, then first name; case-insensitive, partial) must match exactly one person, otherwise `create_dataset` stops. An empty `data_source` means the entry's own values are used. A person who is both creator and metadata provider can list both in `role_type` (`creator, metadataProvider`); an associated party needs its own entry. `write_template_people` drafts `people.yaml` from an investigator's metadata template, using `data_source: config` for people found in the directory and the template's values for anyone else.
 
 If employing a tabular csv file to generate personnel metadata, it must have the following structure:
 
