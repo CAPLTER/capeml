@@ -21,3 +21,7 @@ metadata; initially populated with inputs for a single <creator>,
 Write a template yaml file (people.yaml) for adding pesonnel
 (people) metadata
 }
+\seealso{
+\code{\link{write_template_people}} drafts people.yaml from an
+investigator metadata template (xlsx) instead of an empty skeleton.
+}

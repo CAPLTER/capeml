@@ -8,6 +8,7 @@ write_config(
   scope = "knb-lter-cap",
   identifier,
   version = NULL,
+  people_source = NULL,
   path = ".",
   overwrite = FALSE
 )
@@ -20,6 +21,11 @@ write_config(
 
 \item{version}{(integer) Optional data package version to hard-code in config.yaml.
 Defaults to \code{NULL} (version determined from the EDI repository).}
+
+\item{people_source}{(character) Full path to the personnel directory CSV written to
+config.yaml as \code{people_source}. Defaults to \code{NULL} (the key
+is not written; add it before using \code{data_source: config} in
+people.yaml).}
 
 \item{path}{(character) Path to where the config file will be written. Defaults to the
 current directory.}
@@ -47,6 +53,12 @@ that are searched (recursively, if needed) for data files; and
 \code{metadata_path}, a directory to which attribute and factor templates
 are written and from which they are read. The working directory is used if
 these keys are not provided.
+
+\code{people_source} records the location of the personnel
+directory (a CSV with columns last_name, first_name, middle_name,
+organization, email, orcid). Entries in people.yaml that set
+\code{data_source: config} are resolved against this file (see
+\code{\link{get_people}}).
 }
 \note{
 The function expects specifically a 3-digit package identifier (number).

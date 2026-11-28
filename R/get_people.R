@@ -6,6 +6,14 @@
 #' `EML::eml$creator`, `EML::eml$metadataProvider`, and
 #' `EML::eml$associatedParty` as relevant.
 #'
+#' @details Each people.yaml entry's \code{data_source} sets where the
+#' person's details come from: \code{config} looks the person up (by last,
+#' then first name) in the personnel directory named by \code{people_source}
+#' in config.yaml; any other value is a path to such a directory CSV; empty
+#' or absent means the entry's own values are used. A directory lookup must
+#' match exactly one person. Draft people.yaml from an investigator template
+#' with \code{\link{write_template_people}}.
+#'
 #' @import EML
 #' @importFrom yaml yaml.load_file
 #' @importFrom purrr map keep
@@ -74,6 +82,10 @@ create_role <- function(
   person_metadata,
   project_role = "former associate of project"
   ) {
+
+  person_metadata[["data_source"]] <- resolve_data_source(
+    person_metadata[["data_source"]]
+  )
 
   if (validate_input(person_metadata[["data_source"]])) {
 
@@ -166,6 +178,49 @@ create_role <- function(
 
 }
 
+
+#' @description \code{resolve_data_source} is a helper called by
+#' \code{create_role} that resolves the \code{data_source} of a people.yaml
+#' entry: \code{NULL}, \code{NA}, or an empty string means the entry's own
+#' details are used (no directory lookup); the literal \code{"config"} means
+#' the \code{people_source} path in config.yaml; any other value is used as a
+#' path to the personnel directory.
+#'
+#' @noRd
+
+resolve_data_source <- function(data_source) {
+
+  if (
+    is.null(data_source) ||
+      length(data_source) != 1 ||
+      is.na(data_source) ||
+      !nzchar(trimws(data_source))
+  ) {
+
+    return(NULL)
+
+  }
+
+  if (identical(trimws(data_source), "config")) {
+
+    people_source <- read_package_configuration()[["people_source"]]
+
+    if (is.null(people_source) || !nzchar(trimws(people_source))) {
+
+      stop(
+        "people.yaml entry has data_source: config but config.yaml does not ",
+        "set people_source (the path to the personnel directory CSV)"
+      )
+
+    }
+
+    return(path.expand(people_source))
+
+  }
+
+  data_source
+
+}
 
 #' @description \code{get_person_attributes} is a helper function that
 #' generates a data frame of person attributes queried from a data source. The

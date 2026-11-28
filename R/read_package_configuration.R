@@ -30,7 +30,9 @@
 #'
 #' @return A list of configuration details. The \code{version} element is an
 #' integer when \code{version} is set in config.yaml and \code{NULL}
-#' otherwise.
+#' otherwise. \code{people_source} (the personnel directory CSV used by
+#' people.yaml entries with \code{data_source: config}) is \code{NULL} when
+#' not set.
 #'
 #' @export
 #'
@@ -136,6 +138,12 @@ read_package_configuration <- function() {
   }
 
 
+  # personnel directory (optional): used by people.yaml entries that set
+  # data_source: config
+
+  people_source <- configurations[["people_source"]]
+
+
   # return
 
   list(
@@ -146,7 +154,8 @@ read_package_configuration <- function() {
     title                  = title,
     project                = project,
     maintenance            = maintenance,
-    geographic_description = geographic_description
+    geographic_description = geographic_description,
+    people_source          = people_source
   )
 
 }

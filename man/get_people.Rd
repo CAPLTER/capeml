@@ -18,3 +18,12 @@ metadata to a lists appropriate for inclusion in a EML <dataset> as
 `EML::eml$creator`, `EML::eml$metadataProvider`, and
 `EML::eml$associatedParty` as relevant.
 }
+\details{
+Each people.yaml entry's \code{data_source} sets where the
+person's details come from: \code{config} looks the person up (by last,
+then first name) in the personnel directory named by \code{people_source}
+in config.yaml; any other value is a path to such a directory CSV; empty
+or absent means the entry's own values are used. A directory lookup must
+match exactly one person. Draft people.yaml from an investigator template
+with \code{\link{write_template_people}}.
+}

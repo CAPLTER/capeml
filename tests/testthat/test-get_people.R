@@ -43,3 +43,67 @@ testthat::test_that(
 
   }
 )
+
+testthat::test_that(
+  desc = "create_role resolves data_source: absent/empty (inline), path, config",
+  code = {
+
+    directory <- data.frame(
+      last_name    = "Bateman",
+      first_name   = "Heather",
+      middle_name  = "L",
+      organization = "Directory University",
+      email        = "directory@example.org",
+      orcid        = "0000-0002-3573-3824"
+    )
+
+    tmp_dir  <- withr::local_tempdir()
+    csv_path <- file.path(tmp_dir, "people_directory.csv")
+    utils::write.csv(directory, csv_path, row.names = FALSE)
+
+    inline <- list(
+      last_name    = "Bateman",
+      first_name   = "Heather",
+      role_type    = "creator",
+      organization = "Inline University",
+      email        = "inline@example.org"
+    )
+
+    # absent, NULL, and empty data_source: inline details are used
+    for (source in list(NULL, NA, "")) {
+      person <- inline
+      person["data_source"] <- list(source)
+      role <- capeml:::create_role(person)
+      testthat::expect_identical(role$organizationName, "Inline University")
+      testthat::expect_identical(role$electronicMailAddress, "inline@example.org")
+    }
+
+    # explicit path: directory details replace inline details
+    person <- c(inline, data_source = csv_path)
+    role   <- capeml:::create_role(person)
+    testthat::expect_identical(role$organizationName, "Directory University")
+    testthat::expect_identical(role$electronicMailAddress, "directory@example.org")
+
+    # data_source: config resolves people_source from config.yaml
+    withr::local_dir(tmp_dir)
+    yaml::write_yaml(
+      list(scope = "knb-lter-cap", identifier = 999L, people_source = csv_path),
+      "config.yaml"
+    )
+    person <- c(inline, data_source = "config")
+    role   <- capeml:::create_role(person)
+    testthat::expect_identical(role$organizationName, "Directory University")
+    testthat::expect_identical(role$userId$userId, "0000-0002-3573-3824")
+
+    # data_source: config without people_source in config.yaml is an error
+    yaml::write_yaml(
+      list(scope = "knb-lter-cap", identifier = 999L),
+      "config.yaml"
+    )
+    testthat::expect_error(
+      capeml:::create_role(person),
+      regexp = "does not set people_source"
+    )
+
+  }
+)

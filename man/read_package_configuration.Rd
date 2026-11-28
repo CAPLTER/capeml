@@ -9,7 +9,9 @@ read_package_configuration()
 \value{
 A list of configuration details. The \code{version} element is an
 integer when \code{version} is set in config.yaml and \code{NULL}
-otherwise.
+otherwise. \code{people_source} (the personnel directory CSV used by
+people.yaml entries with \code{data_source: config}) is \code{NULL} when
+not set.
 }
 \description{
 The read_package_configuration function reads the project

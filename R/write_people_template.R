@@ -15,6 +15,9 @@
 #' metadata; initially populated with inputs for a single <creator>,
 #' <metadataProvider>, and <associatedParty>
 #'
+#' @seealso \code{\link{write_template_people}} drafts people.yaml from an
+#' investigator metadata template (xlsx) instead of an empty skeleton.
+#'
 #' @export
 #'
 write_people_template <- function(
