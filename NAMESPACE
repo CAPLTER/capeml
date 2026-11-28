@@ -9,6 +9,7 @@ export(configure_caplter_project)
 export(configure_ltreb_project)
 export(configure_som_project)
 export(configure_urex_project)
+export(convert_keywords)
 export(create_citation)
 export(create_dataTable)
 export(create_dataset)
@@ -54,6 +55,7 @@ export(write_other_attributes)
 export(write_other_factors)
 export(write_people_template)
 export(write_template)
+export(write_template_keywords)
 export(write_units)
 import(EDIutils)
 import(EML)
@@ -71,7 +73,6 @@ importFrom(EML,
 importFrom(dplyr,
   bind_rows,
   case_when,
-  filter,
   inner_join,
   mutate,
   pull,
@@ -99,8 +100,7 @@ importFrom(purrr,
 importFrom(rcrossref,cr_cn)
 importFrom(readr,
   read_csv,
-  read_file,
-  write_csv
+  read_file
 )
 importFrom(rlang,
   get_expr,

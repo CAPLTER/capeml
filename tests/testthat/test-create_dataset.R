@@ -32,7 +32,10 @@ testthat::test_that("create_dataset produces schema-valid EML with blank numeric
   writeLines("Numeric bounds regression dataset.", "abstract.md")
   writeLines("Measurements include missing numeric values.", "methods.md")
   utils::write.csv(
-    data.frame(thesaurus = "test", keyword = "vegetation", type = "theme"),
+    rbind(
+      data.frame(thesaurus = "test", keyword = "vegetation", type = "theme"),
+      as.data.frame(capeml:::caplter_keyword_boilerplate())
+    ),
     "keywords.csv",
     row.names = FALSE
   )

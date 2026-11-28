@@ -32,8 +32,10 @@ Imports:
     withr,
     rdflib
 Suggests:
+    readxl,
     testthat (>= 3.0.0),
     knitr,
+    openxlsx,
     rmarkdown,
     capemlVector,
     DiagrammeR

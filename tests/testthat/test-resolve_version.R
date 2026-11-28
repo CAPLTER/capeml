@@ -84,7 +84,10 @@ testthat::test_that("workflow runs to completion with a hard-coded version and n
   writeLines("Hard-coded version dataset.", "abstract.md")
   writeLines("Version is set in config.yaml.", "methods.md")
   utils::write.csv(
-    data.frame(thesaurus = "test", keyword = "vegetation", type = "theme"),
+    rbind(
+      data.frame(thesaurus = "test", keyword = "vegetation", type = "theme"),
+      as.data.frame(capeml:::caplter_keyword_boilerplate())
+    ),
     "keywords.csv",
     row.names = FALSE
   )

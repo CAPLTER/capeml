@@ -11,8 +11,9 @@
 #' A project (default is LTER) indicates contact and project details specific
 #' to the research. The abstract and methods must be in markdown format -
 #' package will look for these files (abstract.md, methods.md) in the project
-#' directory. Similarly for keywords, the package will look for a keywords.csv
-#' file in the project directory.
+#' directory. Similarly for keywords, the package will look for keywords.yaml
+#' (or a legacy keywords.csv; having both is an error) in the project
+#' directory, and warns if any CAPLTER Keyword Set List keywords are missing.
 #'
 #' @note \code{create_dataset} will look for most inputs used to construct a
 #' dataset, such as a package number, in the working environment or from the
@@ -116,15 +117,19 @@ create_dataset <- function(
 
   # keywords
 
+  keywords_file <- find_keywords_file(".")
+
   tryCatch({
 
-    keywords <- capeml::create_keywordSet("keywords.csv")
+    keywords <- capeml::create_keywordSet(keywords_file)
 
   }, error = function(err) {
 
-    stop("could not read keywords.csv: ", err)
+    stop("could not read ", keywords_file, ": ", conditionMessage(err))
 
   }) # close try catch - keywords
+
+  check_keyword_boilerplate(read_keywords(keywords_file))
 
 
   # maintenance
