@@ -1,7 +1,3 @@
-
-
-<!-- README.md is generated from README.qmd. Please edit README.qmd, then render with: quarto render README.qmd --to gfm --output README.md -->
-
 <br> <br>
 
 ### capeml: tools to aid the generation of EML metadata
@@ -34,7 +30,7 @@ Changes between versions are summarized in [NEWS.md](NEWS.md).
 
 Install from GitHub with [pak](https://pak.r-lib.org/):
 
-``` r
+```r
 pak::pak("CAPLTER/capeml")
 ```
 
@@ -109,7 +105,7 @@ opening it with R is a convenient approach.
 
 *create project from command line*
 
-``` r
+```r
 R --vanilla -e 'capeml::write_directory(scope = "knb-lter-cap", identifier = 716)'
 ```
 
@@ -236,7 +232,7 @@ EDI API requests require an API key. Store the key as `EDI_API_KEY` in
 `~/.Renviron`, restart R, and keep the key out of scripts and version
 control.
 
-``` r
+```r
 capeml::edi_login()
 
 # methods from file tagged as markdown
@@ -285,11 +281,11 @@ A sample work flow for creating a taxonomic coverage:
 Install capemlTaxa only when you need to generate or refresh
 `taxa_map.csv`:
 
-``` r
+```r
 pak::pak("caplter/capemlTaxa")
 ```
 
-``` r
+```r
 # Example - draw taxonomic information from existing resource:
 
 taxa <- dplyr::bind_rows(
@@ -531,7 +527,7 @@ can be helpful for previewing dataTable EML metadata before it goes into
 a xml file or debugging. A workflow around `create_dataTable` might look
 like this:
 
-``` r
+```r
 my_table <- import / generate...process...
 
 # Note: the `try` block facilitates knitting the entire document even if the
@@ -600,7 +596,7 @@ construct blank templates from attribute names and classes that we
 provide. The EML schema permits attribute metadata for any otherEntity
 regardless of file format.
 
-``` r
+```r
 # point record fields of the LiDAR point clouds (LAZ) in lidar_tiles.zip
 capeml::write_other_attributes(
   target_file    = "lidar_tiles.zip",
@@ -642,7 +638,7 @@ shapefile titled UEI_Features_CAPLTER_2010_2017_JAB.shp (plus *.dbf,*
 .prj, and other shapefile files) that is in a directory of the same
 name, which we have zipped to UEI_Features_CAPLTER_2010_2017_JAB.zip.
 
-``` r
+```r
 # Read the data into R, here a shapefile using the sf package being careful to
 # name the resulting object in the R environment with the same name of the
 # directory housing the shapefiles (i.e., UEI_Features_CAPLTER_2010_2017_JAB).
@@ -683,7 +679,7 @@ UEI_Features_CAPLTER_2010_2017_JAB:
 As with `create_dataTable`, we can call `create_otherEntity` outside of
 `data_objects.yaml` for previewing and debugging:
 
-``` r
+```r
 uei_features_other <- capeml::create_otherEntity(
   target_file_or_directory = "data/UEI_Features_CAPLTER_2010_2017_JAB.zip",
   description              = "compilation of pre-existing..."
@@ -721,7 +717,7 @@ template (well_water_use.yaml) in the working directory that we can use
 do document the details of the categories, which will be read when the
 otherEntity EML is generated.
 
-``` r
+```r
 well_water_use <- read raster data "well_water_use.img"
 
 capemlGIS::write_raster_factors(
@@ -811,7 +807,7 @@ Note that, unlike a `literatureCited` citation, a `usageCitation` is
 
 **literature cited**
 
-``` r
+```r
 cook    <- capeml::create_citation("https://doi.org/10.1016/j.envpol.2018.04.013")
 sartory <- capeml::create_citation("https://doi.org/10.1007/BF00031869")
 
@@ -825,7 +821,7 @@ citations <- list(
 
 **usage citations**
 
-``` r
+```r
 brown <- capeml::create_citation("https://doi.org/10.3389/fevo.2020.569730")
 
 usages <- list(brown) # close usages
@@ -853,7 +849,7 @@ other citations as in the example below where we added the citation for
 the Tellman dissertation to a suite of citations generated with capeml’s
 `create_citiation` function.
 
-``` r
+```r
 tellman_2021 <- capeml::create_citation("https://doi.org/10.1016/j.worlddev.2020.105374")
 lerner_2018  <- capeml::create_citation("https://doi.org/10.1016/j.cities.2018.06.009")
 eakin_2019   <- capeml::create_citation("https://doi.org/10.5751/ES-11030-240315")
