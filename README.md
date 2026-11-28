@@ -433,12 +433,11 @@ people_source: ~/path/to/personnel_directory.csv
 
 A directory lookup (by last, then first name; case-insensitive, partial)
 must match exactly one person, otherwise `create_dataset` stops. An
-empty `data_source` means the entry’s own values are used. A person who
-is both creator and metadata provider can list both in `role_type`
-(`creator, metadataProvider`); an associated party needs its own entry.
-`write_template_people` drafts `people.yaml` from an investigator’s
-metadata template, using `data_source: config` for people found in the
-directory and the template’s values for anyone else.
+empty `data_source` means the entry’s own values are used. Give each
+person one entry per role (a creator who is also the metadata provider
+has two entries). `write_template_people` drafts `people.yaml` from an
+investigator’s metadata template, using `data_source: config` for people
+found in the directory and the template’s values for anyone else.
 
 If employing a tabular csv file to generate personnel metadata, it must
 have the following structure:
