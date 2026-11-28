@@ -81,15 +81,18 @@ The target data file can be located anywhere on a local computer but a
 renamed file will be written to the current working directory (the
 source location is never written to). A target that is not found as
 given is searched for in the directories identified by `data_path` in
-config.yaml (see [`find_data_file`](find_data_file.md)).
+config.yaml (see
+[`find_data_file`](https://caplter.github.io/capeml/reference/find_data_file.md)).
 
 Attribute and factor metadata (e.g., file_name_attrs.yaml) are read from
 `metadata_path`, the working directory, or the directory of the target
 file. For files that cannot be read into R (e.g., a zip file of LiDAR
 point clouds in LAZ format), create these templates with
-[`write_other_attributes`](write_other_attributes.md) and
-[`write_other_factors`](write_other_factors.md); `create_otherEntity`
-stops with a list of any required fields that are blank.
+[`write_other_attributes`](https://caplter.github.io/capeml/reference/write_other_attributes.md)
+and
+[`write_other_factors`](https://caplter.github.io/capeml/reference/write_other_factors.md);
+`create_otherEntity` stops with a list of any required fields that are
+blank.
 
 ## Examples
 

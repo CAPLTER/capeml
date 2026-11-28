@@ -28,6 +28,6 @@ metadata; initially populated with inputs for a single \<creator\>,
 
 ## See also
 
-[`write_template_people`](write_template_people.md) drafts people.yaml
-from an investigator metadata template (xlsx) instead of an empty
-skeleton.
+[`write_template_people`](https://caplter.github.io/capeml/reference/write_template_people.md)
+drafts people.yaml from an investigator metadata template (xlsx) instead
+of an empty skeleton.

@@ -25,7 +25,8 @@ is automatically generated if a new project is created with
 `write_directory`, which also generates a `config.yaml` file and new
 directory, or with the `write_template` function.
 
-Changes between versions are summarized in [NEWS.md](NEWS.md).
+Changes between versions are summarized in
+[NEWS.md](https://caplter.github.io/capeml/NEWS.md).
 
 ### installation
 
@@ -215,10 +216,12 @@ investigator’s metadata template.
 
 `create_dataset` reads `keywords.yaml` (or `keywords.yml`). Packages
 from earlier versions may still use `keywords.csv`, which is read as
-before; [`convert_keywords()`](reference/convert_keywords.md) migrates a
-CSV to `keywords.yaml` (and renames the CSV to `keywords.csv.bak`).
-Having both a CSV and a YAML keywords file is an error, and
-`create_dataset` warns if the CAP LTER boilerplate keywords are missing.
+before;
+[`convert_keywords()`](https://caplter.github.io/capeml/reference/convert_keywords.md)
+migrates a CSV to `keywords.yaml` (and renames the CSV to
+`keywords.csv.bak`). Having both a CSV and a YAML keywords file is an
+error, and `create_dataset` warns if the CAP LTER boilerplate keywords
+are missing.
 
 #### methods
 
@@ -430,12 +433,11 @@ people_source: ~/path/to/personnel_directory.csv
 
 A directory lookup (by last, then first name; case-insensitive, partial)
 must match exactly one person, otherwise `create_dataset` stops. An
-empty `data_source` means the entry’s own values are used. A person who
-is both creator and metadata provider can list both in `role_type`
-(`creator, metadataProvider`); an associated party needs its own entry.
-`write_template_people` drafts `people.yaml` from an investigator’s
-metadata template, using `data_source: config` for people found in the
-directory and the template’s values for anyone else.
+empty `data_source` means the entry’s own values are used. Give each
+person one entry per role (a creator who is also the metadata provider
+has two entries). `write_template_people` drafts `people.yaml` from an
+investigator’s metadata template, using `data_source: config` for people
+found in the directory and the template’s values for anyone else.
 
 If employing a tabular csv file to generate personnel metadata, it must
 have the following structure:
@@ -497,9 +499,10 @@ datasonde_record:
 A common need with long-term, ongoing research to update existing
 metadata. A challenge is that we do not want to have to rebuild from
 scratch the attribute metadata for a data entity that we constructed
-with [`write_attributes()`](reference/write_attributes.md) at each
-update. In terms of attribute metadata, definitions, units, etc. are
-relatively static but what often change are the minimum and maximum
+with
+[`write_attributes()`](https://caplter.github.io/capeml/reference/write_attributes.md)
+at each update. In terms of attribute metadata, definitions, units, etc.
+are relatively static but what often change are the minimum and maximum
 values for numeric variables as the observation record grows. We could
 ascertain the minimum and maximum values for numeric variables then
 manually update existing attribute metadata but this is tedious,
@@ -566,44 +569,52 @@ is documented with the format “Esri Shapefile (zipped)”.
 
 With project naming, a renamed copy of the file is written to the
 working directory. If that renamed copy already exists,
-[`create_otherEntity()`](reference/create_otherEntity.md) will stop
-unless the overwrite argument is set to TRUE.
+[`create_otherEntity()`](https://caplter.github.io/capeml/reference/create_otherEntity.md)
+will stop unless the overwrite argument is set to TRUE.
 
 As with all objects created with the capeml package, the resulting
 object is named with convention: projectid_object-name.file extension by
 default but this functionality can be turned off by setting
 projectNaming to FALSE.
 
-As with [`create_dataTable()`](reference/create_dataTable.md),
-[`create_otherEntity()`](reference/create_otherEntity.md) can also take
-advantage of the [`write_attributes()`](reference/write_attributes.md)
-and [`write_factors()`](reference/write_factors.md) services of capeml.
-An example of where you might want to use these features would be when
-documenting a spatial resource that cannot be documented as type
-`spatialRaster` or `spatialVector` (e.g., because the resource is
-projected in a coordinate reference system that is not part of the EML
-schema). To use these services with a zipped directory, create an object
-in R with the same name as the zip file (sans extension), then pass that
-object to [`write_attributes()`](reference/write_attributes.md) and
-[`write_factors()`](reference/write_factors.md) - capeml will look for
-the resulting attribute and factor (if relevant) yaml files and match
-them to the zip file name (see following for an example).
+As with
+[`create_dataTable()`](https://caplter.github.io/capeml/reference/create_dataTable.md),
+[`create_otherEntity()`](https://caplter.github.io/capeml/reference/create_otherEntity.md)
+can also take advantage of the
+[`write_attributes()`](https://caplter.github.io/capeml/reference/write_attributes.md)
+and
+[`write_factors()`](https://caplter.github.io/capeml/reference/write_factors.md)
+services of capeml. An example of where you might want to use these
+features would be when documenting a spatial resource that cannot be
+documented as type `spatialRaster` or `spatialVector` (e.g., because the
+resource is projected in a coordinate reference system that is not part
+of the EML schema). To use these services with a zipped directory,
+create an object in R with the same name as the zip file (sans
+extension), then pass that object to
+[`write_attributes()`](https://caplter.github.io/capeml/reference/write_attributes.md)
+and
+[`write_factors()`](https://caplter.github.io/capeml/reference/write_factors.md) -
+capeml will look for the resulting attribute and factor (if relevant)
+yaml files and match them to the zip file name (see following for an
+example).
 
 *example: create a EML otherEntity with attribute metadata for a file
 that cannot be read into R*
 
 Some files cannot be read into R, or are too large to read, so
-[`write_attributes()`](reference/write_attributes.md) and
-[`write_factors()`](reference/write_factors.md) cannot construct
-templates from them. An example is a zip file of LiDAR point clouds in
-LAZ format: each point record has fields such as X, Y, Z, and
-Classification that should be documented as attributes, but the archive
-cannot be read as a table. Instead,
-[`write_other_attributes()`](reference/write_other_attributes.md) and
-[`write_other_factors()`](reference/write_other_factors.md) construct
-blank templates from attribute names and classes that we provide. The
-EML schema permits attribute metadata for any otherEntity regardless of
-file format.
+[`write_attributes()`](https://caplter.github.io/capeml/reference/write_attributes.md)
+and
+[`write_factors()`](https://caplter.github.io/capeml/reference/write_factors.md)
+cannot construct templates from them. An example is a zip file of LiDAR
+point clouds in LAZ format: each point record has fields such as X, Y,
+Z, and Classification that should be documented as attributes, but the
+archive cannot be read as a table. Instead,
+[`write_other_attributes()`](https://caplter.github.io/capeml/reference/write_other_attributes.md)
+and
+[`write_other_factors()`](https://caplter.github.io/capeml/reference/write_other_factors.md)
+construct blank templates from attribute names and classes that we
+provide. The EML schema permits attribute metadata for any otherEntity
+regardless of file format.
 
 ``` r
 # point record fields of the LiDAR point clouds (LAZ) in lidar_tiles.zip
@@ -635,11 +646,13 @@ Attributes must describe variables that exist within the file. Details
 about the file itself (e.g., author, number of files in an archive,
 version) are not attributes; provide those in the `description` or
 `additional_information`. Missing value codes are not supported in these
-templates. [`create_otherEntity()`](reference/create_otherEntity.md)
+templates.
+[`create_otherEntity()`](https://caplter.github.io/capeml/reference/create_otherEntity.md)
 reads the annotated templates (as part of `data_objects.yaml` or called
 directly) and stops with a list of any required fields that are blank.
-See [`?write_other_attributes`](reference/write_other_attributes.md) for
-details.
+See
+[`?write_other_attributes`](https://caplter.github.io/capeml/reference/write_other_attributes.md)
+for details.
 
 *example: create a EML otherEntity for a vector data object*
 
@@ -718,12 +731,12 @@ If the raster data are categorical, we can construct a template to
 provide metadata about the factor levels using the
 `write_raster_factors()` tool from the capemlGIS package.
 `write_raster_factors()` works similarly to capeml’s
-[`write_factors()`](reference/write_factors.md) but accommodates the
-matrix structure and single data type of raster data. In the example
-below, the well_water_use raster features changes in water level - the
-changes are in units of acre-feet but the changes are binned in ranges
-such that the values are categorical. We can use the
-`capemlGIS::write_raster_factors` function to generate a metadata
+[`write_factors()`](https://caplter.github.io/capeml/reference/write_factors.md)
+but accommodates the matrix structure and single data type of raster
+data. In the example below, the well_water_use raster features changes
+in water level - the changes are in units of acre-feet but the changes
+are binned in ranges such that the values are categorical. We can use
+the `capemlGIS::write_raster_factors` function to generate a metadata
 template (well_water_use.yaml) in the working directory that we can use
 do document the details of the categories, which will be read when the
 otherEntity EML is generated.
@@ -808,11 +821,11 @@ Citations can be added to EML `literatureCited` and `usageCitation`
 elements. The work flow capitalizes on EML version 2.2 that accepts the
 BibTex format for references.
 
-[`create_dataset()`](reference/create_dataset.md) will look for citation
-entities at the time of dataset construction so desired citation
-entities must exist in the R environment. `literatureCited` entities
-must be in a list named `citations`, and `usageCitation` entities must
-be a list named `usages`.
+[`create_dataset()`](https://caplter.github.io/capeml/reference/create_dataset.md)
+will look for citation entities at the time of dataset construction so
+desired citation entities must exist in the R environment.
+`literatureCited` entities must be in a list named `citations`, and
+`usageCitation` entities must be a list named `usages`.
 
 Note that, unlike a `literatureCited` citation, a `usageCitation` is
 **not** wrapped in a citation tag.

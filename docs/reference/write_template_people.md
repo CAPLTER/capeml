@@ -64,8 +64,9 @@ The function refuses to overwrite an existing output file.
 
 ## See also
 
-[`write_people_template`](write_people_template.md) writes an empty
-people.yaml skeleton when there is no investigator template.
+[`write_people_template`](https://caplter.github.io/capeml/reference/write_people_template.md)
+writes an empty people.yaml skeleton when there is no investigator
+template.
 
 ## Examples
 

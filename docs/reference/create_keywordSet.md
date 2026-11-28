@@ -27,8 +27,9 @@ A keywordSet entity is created from a keywords file in YAML
 (keywords.csv, legacy; columns thesaurus, keyword, type). One keywordSet
 is created per thesaurus, in order of first appearance; `type` (e.g.,
 theme, place) is an optional attribute of each keyword. Keywords that
-are empty are dropped. See [`convert_keywords`](convert_keywords.md) to
-migrate a CSV file to YAML.
+are empty are dropped. See
+[`convert_keywords`](https://caplter.github.io/capeml/reference/convert_keywords.md)
+to migrate a CSV file to YAML.
 
 ## Examples
 

@@ -5,8 +5,9 @@ keywords. The template includes the CAPLTER Keyword Set List keywords
 that belong in every CAP LTER data package, an example LTER controlled
 vocabulary keyword, and empty LTER core areas, CAP LTER IRT, and Creator
 Defined Keyword Set entries to fill. keywords.yaml is read by
-[`create_keywordSet`](create_keywordSet.md) (via
-[`create_dataset`](create_dataset.md)).
+[`create_keywordSet`](https://caplter.github.io/capeml/reference/create_keywordSet.md)
+(via
+[`create_dataset`](https://caplter.github.io/capeml/reference/create_dataset.md)).
 
 ## Usage
 
@@ -33,7 +34,8 @@ write_keywords(path = ".", overwrite = FALSE)
 
 Keywords are written in YAML only. The function refuses to write if
 keywords.yaml exists (unless `overwrite = TRUE`) or if a legacy
-keywords.csv exists (see [`convert_keywords`](convert_keywords.md)).
+keywords.csv exists (see
+[`convert_keywords`](https://caplter.github.io/capeml/reference/convert_keywords.md)).
 
 ## Examples
 

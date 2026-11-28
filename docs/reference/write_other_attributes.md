@@ -91,7 +91,8 @@ depend on `columnClasses`:
 - factor:
 
   the codes and their definitions are provided in a factors template
-  (see [`write_other_factors`](write_other_factors.md)).
+  (see
+  [`write_other_factors`](https://caplter.github.io/capeml/reference/write_other_factors.md)).
 
 - Date:
 

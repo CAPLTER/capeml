@@ -26,4 +26,4 @@ the personnel directory named by `people_source` in config.yaml; any
 other value is a path to such a directory CSV; empty or absent means the
 entry's own values are used. A directory lookup must match exactly one
 person. Draft people.yaml from an investigator template with
-[`write_template_people`](write_template_people.md).
+[`write_template_people`](https://caplter.github.io/capeml/reference/write_template_people.md).

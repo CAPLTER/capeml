@@ -50,7 +50,8 @@ providing code definitions is written to `metadata_path`.
 The template is named for the target file without its extension (e.g.,
 lidar_tiles.zip yields lidar_tiles_factors.yaml) and written to
 `metadata_path`. Each attribute of class factor in the attributes
-template (see [`write_other_attributes`](write_other_attributes.md))
+template (see
+[`write_other_attributes`](https://caplter.github.io/capeml/reference/write_other_attributes.md))
 must have an entry in the factors template, and every code requires a
 definition. Codes that are not known when the template is created are
 written as a single blank level to be completed (add further levels as

@@ -23,14 +23,17 @@ with `data_source: config`) is `NULL` when not set.
 
 An optional `version` key in config.yaml hard-codes the data package
 version (e.g., `version: 3`). When present, capeml functions that
-construct the package name ([`create_dataset`](create_dataset.md),
-[`create_eml`](create_eml.md), [`write_cap_eml`](write_cap_eml.md)) use
-that value and do not query the EDI repository with
-[`get_next_version`](get_next_version.md). This is useful where the EDI
-API is slow or unavailable (e.g., on ASU SOL). The value must be a
-positive whole number and is not updated automatically: increment it for
-each new revision of the package. Omit the key to have capeml determine
-the next version from the EDI repository.
+construct the package name
+([`create_dataset`](https://caplter.github.io/capeml/reference/create_dataset.md),
+[`create_eml`](https://caplter.github.io/capeml/reference/create_eml.md),
+[`write_cap_eml`](https://caplter.github.io/capeml/reference/write_cap_eml.md))
+use that value and do not query the EDI repository with
+[`get_next_version`](https://caplter.github.io/capeml/reference/get_next_version.md).
+This is useful where the EDI API is slow or unavailable (e.g., on ASU
+SOL). The value must be a positive whole number and is not updated
+automatically: increment it for each new revision of the package. Omit
+the key to have capeml determine the next version from the EDI
+repository.
 
 ## Note
 

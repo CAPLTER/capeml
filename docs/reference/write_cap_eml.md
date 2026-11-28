@@ -39,9 +39,10 @@ overwritten.
 When `filePathName` is not provided, the package version is read from
 the optional `version` key in config.yaml if present; otherwise it is
 determined from the EDI repository with
-[`get_next_version`](get_next_version.md), which requires the
-`EDI_API_KEY` environment variable and network access to EDI. See
-[`read_package_configuration`](read_package_configuration.md).
+[`get_next_version`](https://caplter.github.io/capeml/reference/get_next_version.md),
+which requires the `EDI_API_KEY` environment variable and network access
+to EDI. See
+[`read_package_configuration`](https://caplter.github.io/capeml/reference/read_package_configuration.md).
 
 ## Examples
 

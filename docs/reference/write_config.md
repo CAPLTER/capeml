@@ -56,20 +56,21 @@ number (e.g., "edi", 521) are provided. By default, no package version
 is written and capeml determines the next version from the EDI
 repository. Supplying `version` hard-codes the version in config.yaml so
 that no EDI API call is needed to determine it (see
-[`read_package_configuration`](read_package_configuration.md)).
+[`read_package_configuration`](https://caplter.github.io/capeml/reference/read_package_configuration.md)).
 
 Two optional keys may be added to config.yaml to identify data and
 metadata that do not reside in the working directory (see
-[`get_locations`](get_locations.md)): `data_path`, one or more
-directories that are searched (recursively, if needed) for data files;
-and `metadata_path`, a directory to which attribute and factor templates
-are written and from which they are read. The working directory is used
-if these keys are not provided.
+[`get_locations`](https://caplter.github.io/capeml/reference/get_locations.md)):
+`data_path`, one or more directories that are searched (recursively, if
+needed) for data files; and `metadata_path`, a directory to which
+attribute and factor templates are written and from which they are read.
+The working directory is used if these keys are not provided.
 
 `people_source` records the location of the personnel directory (a CSV
 with columns last_name, first_name, middle_name, organization, email,
 orcid). Entries in people.yaml that set `data_source: config` are
-resolved against this file (see [`get_people`](get_people.md)).
+resolved against this file (see
+[`get_people`](https://caplter.github.io/capeml/reference/get_people.md)).
 
 ## Note
 

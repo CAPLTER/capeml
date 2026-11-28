@@ -13,7 +13,7 @@ set_taxonomic_coverage(sci_names)
 - sci_names:
 
   (list) Object returned by
-  [`capeml::create_taxa_list()`](create_taxa_list.md).
+  [`capeml::create_taxa_list()`](https://caplter.github.io/capeml/reference/create_taxa_list.md).
 
 ## Value
 

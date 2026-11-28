@@ -3,12 +3,12 @@
 This function reads a taxa data file in the working directory
 (taxa_map.csv) and generates EML-compliant taxonomicClassification
 node(s) suitable for use with the EML R package. It uses
-[`create_taxa_list()`](create_taxa_list.md) to generate a list of
-single-rank taxonomic classification records. The resulting EML node can
-be incorporated as a taxonomicCoverage element as part of a EML
-coverage. In addition to returning a list of taxonomicClassification(s),
-the resulting content is written to `taxonomicCoverage.xml` in the
-working directory.
+[`create_taxa_list()`](https://caplter.github.io/capeml/reference/create_taxa_list.md)
+to generate a list of single-rank taxonomic classification records. The
+resulting EML node can be incorporated as a taxonomicCoverage element as
+part of a EML coverage. In addition to returning a list of
+taxonomicClassification(s), the resulting content is written to
+`taxonomicCoverage.xml` in the working directory.
 
 ## Usage
 
@@ -54,8 +54,8 @@ as `taxonomyCleanr`, that build a complete taxonomic tree.
 
 ## See also
 
-[`create_taxa_list`](create_taxa_list.md),
-[`set_taxonomic_coverage`](set_taxonomic_coverage.md)
+[`create_taxa_list`](https://caplter.github.io/capeml/reference/create_taxa_list.md),
+[`set_taxonomic_coverage`](https://caplter.github.io/capeml/reference/set_taxonomic_coverage.md)
 
 ## Examples
 

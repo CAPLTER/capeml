@@ -47,7 +47,8 @@ function will be called internally from `capeml::createDataset` but the
 function can be called directly.
 
 To avoid this API call, set the optional `version` key in config.yaml
-(see [`read_package_configuration`](read_package_configuration.md));
+(see
+[`read_package_configuration`](https://caplter.github.io/capeml/reference/read_package_configuration.md));
 capeml functions that construct the package name will then use that
 value instead.
 
