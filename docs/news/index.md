@@ -1,5 +1,35 @@
 # Changelog
 
+## capeml 2.13.0
+
+capeml now includes the LTER Controlled Vocabulary, so keywords can be
+checked against it without the vocabulary server (vocab.lternet.edu),
+which has been unavailable since November 2026.
+
+### New features
+
+- `lter_cv`: a snapshot of the LTER Controlled Vocabulary (702 concepts,
+  vocabulary version 2018-09-19), built from the SKOS export archived on
+  BioPortal (<https://bioportal.bioontology.org/ontologies/LTER-CV>).
+  One row per concept: identifier, URI, preferred label, alternative
+  labels, broader concepts, and definition. The source file and the
+  build script (`data-raw/lter_cv.R`, with the file’s checksum and how
+  to refresh it) are in the source repository. Included with the
+  permission of the LTER Information Management community.
+- [`match_lter_cv()`](https://caplter.github.io/capeml/reference/match_lter_cv.md)
+  reports whether each term is a preferred label, an alternative
+  (non-preferred) label, or not in the vocabulary, and gives the
+  preferred label to use. Matching ignores case but requires the whole
+  term.
+
+### Changes
+
+- [`create_dataset()`](https://caplter.github.io/capeml/reference/create_dataset.md)
+  checks the keywords listed under the “LTER controlled vocabulary”
+  thesaurus against `lter_cv` and warns about keywords that are not
+  vocabulary terms, and about alternative terms (naming the preferred
+  term).
+
 ## capeml 2.12.0
 
 Keywords move to YAML, personnel can be resolved from a directory named

@@ -49,6 +49,8 @@ reference:
   - write_template_keywords
   - convert_keywords
   - create_keywordSet
+  - lter_cv
+  - match_lter_cv
 - title: Coverage and citations
   contents:
   - create_geographic_coverage

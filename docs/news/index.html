@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">capeml</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.12.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.13.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,22 @@
       <small>Source: <a href="https://github.com/CAPLTER/capeml/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.13.0" id="capeml-2130">capeml 2.13.0<a class="anchor" aria-label="anchor" href="#capeml-2130"></a></h2>
+<p>capeml now includes the LTER Controlled Vocabulary, so keywords can be checked against it without the vocabulary server (vocab.lternet.edu), which has been unavailable since November 2026.</p>
+<div class="section level3">
+<h3 id="new-features-2-13-0">New features<a class="anchor" aria-label="anchor" href="#new-features-2-13-0"></a></h3>
+<ul><li>
+<code>lter_cv</code>: a snapshot of the LTER Controlled Vocabulary (702 concepts, vocabulary version 2018-09-19), built from the SKOS export archived on BioPortal (<a href="https://bioportal.bioontology.org/ontologies/LTER-CV" class="external-link uri">https://bioportal.bioontology.org/ontologies/LTER-CV</a>). One row per concept: identifier, URI, preferred label, alternative labels, broader concepts, and definition. The source file and the build script (<code>data-raw/lter_cv.R</code>, with the file’s checksum and how to refresh it) are in the source repository. Included with the permission of the LTER Information Management community.</li>
+<li>
+<code><a href="../reference/match_lter_cv.html">match_lter_cv()</a></code> reports whether each term is a preferred label, an alternative (non-preferred) label, or not in the vocabulary, and gives the preferred label to use. Matching ignores case but requires the whole term.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-2-13-0">Changes<a class="anchor" aria-label="anchor" href="#changes-2-13-0"></a></h3>
+<ul><li>
+<code><a href="../reference/create_dataset.html">create_dataset()</a></code> checks the keywords listed under the “LTER controlled vocabulary” thesaurus against <code>lter_cv</code> and warns about keywords that are not vocabulary terms, and about alternative terms (naming the preferred term).</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.12.0" id="capeml-2120">capeml 2.12.0<a class="anchor" aria-label="anchor" href="#capeml-2120"></a></h2>
 <p>Keywords move to YAML, personnel can be resolved from a directory named in config.yaml, and metadata can be drafted from an investigator’s metadata template (xlsx). These changes support the optional <a href="https://github.com/CAPLTER/capemlAI" class="external-link">capemlAI</a> agent skills but are complete without them.</p>

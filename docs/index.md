@@ -223,6 +223,41 @@ migrates a CSV to `keywords.yaml` (and renames the CSV to
 error, and `create_dataset` warns if the CAP LTER boilerplate keywords
 are missing.
 
+##### the LTER Controlled Vocabulary
+
+Where possible, describe ecological topics with terms from the [LTER
+Controlled
+Vocabulary](https://bioportal.bioontology.org/ontologies/LTER-CV) and
+list them under the `LTER controlled vocabulary` thesaurus. The
+vocabulary server (vocab.lternet.edu) has been unavailable since
+November 2026, so capeml includes a snapshot of the vocabulary,
+`lter_cv` (702 concepts, vocabulary version 2018-09-19), that works
+without a network connection:
+
+``` r
+# is a term in the vocabulary, and is it the preferred term?
+capeml::match_lter_cv(c("estuaries", "estuary", "turtles"))
+#>        term      status preferred_label concept_id
+#> 1 estuaries   preferred       estuaries        182
+#> 2   estuary alternative       estuaries        182
+#> 3   turtles        none            <NA>       <NA>
+
+# browse the vocabulary, e.g. terms under "aquatic ecosystems"
+lter_cv <- capeml::lter_cv
+lter_cv[grepl("aquatic ecosystems", lter_cv$broader), "preferred_label"]
+```
+
+Use a concept’s preferred term as the keyword: an alternative term
+(e.g., “estuary”) is a synonym that points to the preferred one
+(“estuaries”). Matching ignores case but otherwise requires the whole
+term. When it builds the dataset, `create_dataset` checks the keywords
+listed under `LTER controlled vocabulary` and warns about any that are
+not vocabulary terms, or that are alternative terms (naming the
+preferred term to use). Move other keywords to another thesaurus, such
+as `Creator Defined Keyword Set`. See
+[`?lter_cv`](https://caplter.github.io/capeml/reference/lter_cv.md) for
+the snapshot’s source and how it is refreshed.
+
 #### methods
 
 The `create_dataset` function will look for a `methods.md` file in the

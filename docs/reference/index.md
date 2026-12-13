@@ -100,6 +100,10 @@
   : convert a keywords.csv file to keywords.yaml
 - [`create_keywordSet()`](https://caplter.github.io/capeml/reference/create_keywordSet.md)
   : create_keywordSet
+- [`lter_cv`](https://caplter.github.io/capeml/reference/lter_cv.md) :
+  lter_cv: the LTER Controlled Vocabulary (snapshot)
+- [`match_lter_cv()`](https://caplter.github.io/capeml/reference/match_lter_cv.md)
+  : match terms to the LTER Controlled Vocabulary
 
 ## Coverage and citations
 
