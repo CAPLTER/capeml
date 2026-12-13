@@ -28,6 +28,10 @@ package will look for these files (abstract.md, methods.md) in the project
 directory. Similarly for keywords, the package will look for keywords.yaml
 (or a legacy keywords.csv; having both is an error) in the project
 directory, and warns if any CAPLTER Keyword Set List keywords are missing.
+Keywords listed under the "LTER controlled vocabulary" thesaurus are
+checked against \code{\link{lter_cv}}: a warning names any that are not
+vocabulary terms, and any non-preferred terms with the preferred term to
+use (see \code{\link{match_lter_cv}}).
 }
 \note{
 \code{create_dataset} will look for most inputs used to construct a
